@@ -168,19 +168,19 @@
 <style>
   .wiki-sidebar {
     position: sticky;
-    top: calc(var(--header-height) + 1.5rem);
+    top: 1rem;
     z-index: 2;
     width: 100%;
-    max-height: calc(100vh - var(--header-height) - 2.5rem);
+    max-height: calc(100dvh - 2rem);
     overflow: hidden;
     padding: 0;
     background:
-      rgba(16, 23, 34, 0.74);
+      var(--surface);
     border: 1px solid var(--border-1);
     border-radius: var(--radius-lg);
     background-clip: padding-box;
-    box-shadow: var(--shadow-1), inset 0 1px 0 rgba(246, 239, 231, 0.08);
-    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-1);
+
   }
 
   .wiki-mobile-toggle {
@@ -214,17 +214,17 @@
   }
 
   .sidebar-scroll::-webkit-scrollbar-thumb {
-    background: rgba(255, 106, 42, 0.32);
-    border-radius: 999px;
+    background: var(--raised);
+    border-radius: var(--radius-sm);
   }
 
   .sidebar-title {
     display: inline-flex;
     margin-bottom: 1rem;
     color: var(--text-1);
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-size: 1.15rem;
-    font-weight: 800;
+    font-weight: 560;
     letter-spacing: -0.04em;
   }
 
@@ -234,16 +234,16 @@
     margin-bottom: 1rem;
     padding: 0.85rem;
     background:
-      rgba(246, 239, 231, 0.035);
-    border: 1px solid rgba(246, 239, 231, 0.08);
+      var(--raised);
+    border: 1px solid var(--border-1);
     border-radius: var(--radius-md);
   }
 
   .new-user-card span {
-    color: var(--accent-soft);
-    font-family: var(--font-display);
+    color: var(--accent);
+    font-family: var(--font-body);
     font-size: 0.76rem;
-    font-weight: 800;
+    font-weight: 560;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
@@ -258,11 +258,11 @@
     justify-self: start;
     color: var(--text-1);
     font-size: 0.88rem;
-    font-weight: 800;
+    font-weight: 560;
   }
 
   .new-user-card a:hover {
-    color: var(--accent-soft);
+    color: var(--accent);
   }
 
   .sidebar-nav,
@@ -296,48 +296,26 @@
 
   .nav-link:hover {
     color: var(--text-1);
-    background: rgba(246, 239, 231, 0.06);
+    background: var(--raised);
     transform: translateX(2px);
   }
 
   .nav-link.active {
     color: var(--text-1);
-    background: rgba(255, 106, 42, 0.12);
+    background: var(--raised);
   }
 
   .parent {
     padding: 0.35rem 0.55rem;
     color: var(--text-1);
-    font-weight: 800;
+    font-weight: 560;
   }
 
   .subnav {
     gap: 0.15rem;
     margin-left: 0.77rem;
     padding-left: 0.85rem;
-    border-left: 1px solid rgba(255, 106, 42, 0.26);
-  }
-
-  :global(:root[data-theme="light"]) .wiki-sidebar {
-    background:
-      rgba(255, 250, 244, 0.9);
-    border-color: rgba(38, 27, 20, 0.14);
-    box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, 0.72);
-  }
-
-  :global(:root[data-theme="light"]) .new-user-card,
-  :global(:root[data-theme="light"]) .nav-link:hover,
-  :global(:root[data-theme="light"]) .mobile-home-link {
-    background: rgba(255, 255, 255, 0.42);
-    border-color: rgba(38, 27, 20, 0.12);
-  }
-
-  :global(:root[data-theme="light"]) .nav-link.active {
-    background: rgba(184, 63, 17, 0.1);
-  }
-
-  :global(:root[data-theme="light"]) .subnav {
-    border-left-color: rgba(184, 63, 17, 0.22);
+    border-left: 1px solid var(--border-1);
   }
 
   .child {
@@ -360,12 +338,12 @@
       border: 0;
       border-radius: 0;
       box-shadow: none;
-      backdrop-filter: none;
+
     }
 
     .wiki-mobile-toggle {
       position: fixed;
-      top: 0.75rem;
+      bottom: 1rem;
       left: 0.75rem;
       z-index: 52;
       display: inline-flex;
@@ -376,21 +354,21 @@
       padding: 0;
       color: var(--text-1);
       background:
-        rgba(16, 23, 34, 0.9);
+        var(--surface);
       border: 1px solid var(--border-1);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-1), inset 0 1px 0 rgba(246, 239, 231, 0.08);
-      font-family: var(--font-display);
+      box-shadow: var(--shadow-1);
+      font-family: var(--font-body);
       font-size: 0.82rem;
-      font-weight: 800;
+      font-weight: 560;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      backdrop-filter: blur(16px);
+
     }
 
     .wiki-mobile-toggle:hover {
-      border-color: var(--border-2);
-      color: var(--accent-soft);
+      border-color: var(--border-1);
+      color: var(--accent);
     }
 
     .wiki-mobile-backdrop.open {
@@ -398,9 +376,9 @@
       inset: 0;
       z-index: 49;
       display: block;
-      background: rgba(3, 6, 10, 0.48);
+      background: var(--surface);
       border: 0;
-      backdrop-filter: blur(2px);
+
     }
 
     .mobile-home-link {
@@ -410,18 +388,18 @@
       margin-bottom: 1rem;
       padding: 0.7rem 0.8rem;
       color: var(--text-1);
-      font-family: var(--font-display);
+      font-family: var(--font-body);
       font-size: 0.9rem;
-      font-weight: 800;
-      background: rgba(246, 239, 231, 0.035);
+      font-weight: 560;
+      background: var(--raised);
       border: 1px solid transparent;
       border-radius: var(--radius-sm);
     }
 
     .mobile-home-link:hover {
       color: var(--text-1);
-      background: rgba(255, 106, 42, 0.1);
-      border-color: var(--border-2);
+      background: var(--raised);
+      border-color: var(--border-1);
     }
 
     .sidebar-scroll {
@@ -438,10 +416,10 @@
       overscroll-behavior: contain;
       padding: 4.25rem 0.85rem 0.85rem;
       background:
-        rgba(16, 23, 34, 0.94);
+        var(--surface);
       border: 1px solid var(--border-1);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-1), inset 0 1px 0 rgba(246, 239, 231, 0.08);
+      box-shadow: var(--shadow-1);
       opacity: 0;
       pointer-events: none;
       transform: translateX(calc(-100% - 1rem));
@@ -450,37 +428,7 @@
         opacity 180ms ease,
         transform 180ms ease,
         visibility 0s linear 180ms;
-      backdrop-filter: blur(16px);
-    }
 
-    :global(:root[data-theme="light"]) .wiki-mobile-toggle {
-      color: var(--accent-deep);
-      background:
-        rgba(243, 238, 231, 0.92);
-      border-color: rgba(38, 27, 20, 0.18);
-      box-shadow:
-        0 14px 34px rgba(54, 37, 26, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.72);
-    }
-
-    :global(:root[data-theme="light"]) .wiki-mobile-toggle:hover {
-      color: var(--on-accent);
-      background: linear-gradient(135deg, rgba(184, 63, 17, 0.92), rgba(143, 47, 12, 0.88));
-      border-color: rgba(94, 31, 9, 0.32);
-      box-shadow:
-        0 14px 34px rgba(54, 37, 26, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
-
-    :global(:root[data-theme="light"]) .wiki-mobile-backdrop.open {
-      background: rgba(38, 27, 20, 0.18);
-    }
-
-    :global(:root[data-theme="light"]) .sidebar-scroll {
-      background:
-        rgba(255, 250, 244, 0.94);
-      border-color: rgba(38, 27, 20, 0.14);
-      box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, 0.72);
     }
 
     .wiki-sidebar.mobile-open .sidebar-scroll {
@@ -516,7 +464,7 @@
 
   @media (max-width: 520px) {
     .wiki-mobile-toggle {
-      top: 0.5rem;
+      bottom: 1rem;
       left: 0.5rem;
     }
 

@@ -1,602 +1,78 @@
 <script lang="ts">
-  import { base } from "$app/paths";
-  import { page } from "$app/state";
-  import { lockBodyScroll } from "$lib/utils/scroll-lock";
-  import { GithubLogoIcon, HandCoinsIcon, ListIcon, MoonIcon, SunIcon } from "phosphor-svelte";
-
-  let menuOpen = $state(false);
-  let theme = $state<"dark" | "light">("dark");
-
-  const closeMenu = () => {
-    menuOpen = false;
-  };
-
-  const closeMenuOnEscape = (event: KeyboardEvent) => {
-    if (event.key === "Escape") {
-      closeMenu();
-    }
-  };
-
-  $effect(() => {
-    if (menuOpen) {
-      return lockBodyScroll();
-    }
-  });
-
-  $effect(() => {
-    const current = document.documentElement.dataset.theme;
-    theme = current === "light" ? "light" : "dark";
-  });
-
-  type ThemeTransitionDocument = Document & {
-    startViewTransition?: (update: () => void) => { ready: Promise<void> };
-  };
-
-  const toggleTheme = (event: MouseEvent) => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    const applyTheme = () => {
-      theme = nextTheme;
-      document.documentElement.dataset.theme = theme;
-      localStorage.setItem("halley-theme", theme);
-    };
-    const transitionDocument = document as ThemeTransitionDocument;
-
-    if (!transitionDocument.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      applyTheme();
-      return;
-    }
-
-    const x = event.clientX;
-    const y = event.clientY;
-    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-    document.documentElement.style.setProperty("--theme-wipe-x", `${x}px`);
-    document.documentElement.style.setProperty("--theme-wipe-y", `${y}px`);
-    const transition = transitionDocument.startViewTransition(applyTheme);
-
-    void transition.ready.then(() => {
-      document.documentElement.animate(
-        {
-          clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`]
-        },
-        {
-          duration: 1100,
-          easing: "cubic-bezier(0.76, 0, 0.24, 1)",
-          fill: "forwards",
-          pseudoElement: "::view-transition-new(root)"
-        }
-      );
-    });
-  };
-
-  const withBase = (href: string) => `${base}${href}`;
-  const normalizePath = (path: string) => {
-    const withoutBase = base && path.startsWith(base) ? path.slice(base.length) : path;
-    const absolute = withoutBase.startsWith("/") ? withoutBase : `/${withoutBase}`;
-
-    return absolute.replace(/\/+$/, "") || "/";
-  };
-
-  const isActive = (href: string) => {
-    const current = normalizePath(page.route.id ?? page.url.pathname);
-    const target = normalizePath(href);
-
-    if (target === "/") {
-      return current === "/";
-    }
-
-    return current === target || current.startsWith(`${target}/`);
-  };
-
-  const links = [
-    { href: withBase("/"), label: "Home" },
-    { href: withBase("/wiki"), label: "Wiki" },
-    { href: withBase("/ecosystem"), label: "Ecosystem" },
-    { href: withBase("/news"), label: "News" },
-    { href: withBase("/backstory"), label: "Backstory" }
-  ];
+	import { base } from '$app/paths';
+	import Name from './Name.svelte';
+	import { SunIcon, MoonIcon, GithubLogoIcon } from 'phosphor-svelte';
+	import { onMount } from 'svelte';
+	let light = $state(false);
+	onMount(() => {
+		light = document.documentElement.dataset.theme === 'light';
+	});
+	function toggle() {
+		light = !light;
+		const value = light ? 'light' : 'dark';
+		document.documentElement.dataset.theme = value;
+		try {
+			localStorage.setItem('halley-theme', value);
+		} catch {}
+	}
 </script>
 
-<svelte:window onkeydown={closeMenuOnEscape} />
-
-<header class="site-header">
-    <nav class="topnav" aria-label="Main-nav">
-        <div class="nav-left">
-          <a class="brand" href={withBase("/")} onclick={closeMenu}>
-            Halley
-          </a>
-        </div>
-
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-label={menuOpen ? "Close site menu" : "Open site menu"}
-          aria-controls="site-mobile-menu"
-          aria-expanded={menuOpen}
-          onclick={() => (menuOpen = !menuOpen)}
-        >
-          <ListIcon color="currentColor" weight="bold" size={24} />
-        </button>
-
-        <div id="site-mobile-menu" class:open={menuOpen} class="nav-menu">
-          <a class="mobile-drawer-brand" href={withBase("/")} onclick={closeMenu}>
-            Halley
-          </a>
-
-          <div class="nav-center">
-            {#each links as link}
-              <a
-                class="links"
-                class:active={isActive(link.href)}
-                href={link.href}
-                aria-current={isActive(link.href) ? "page" : undefined}
-                onclick={closeMenu}
-              >{link.label}</a>
-            {/each}
-          </div>
-
-          <div class="nav-right">
-            <button
-              class="theme-toggle"
-              type="button"
-              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-              aria-pressed={theme === "light"}
-              onclick={toggleTheme}
-            >
-              {#if theme === "dark"}
-                <SunIcon color="currentColor" weight="bold" size={22} />
-                <span>Light</span>
-              {:else}
-                <MoonIcon color="currentColor" weight="bold" size={22} />
-                <span>Dark</span>
-              {/if}
-            </button>
-            <a class="github" href="https://github.com/saltnpepper97/halley" rel="noreferrer" aria-label="Halley on GitHub" onclick={closeMenu}><GithubLogoIcon color="currentColor" weight="regular" size={24} /></a>
-            <a class="support" href={withBase("/support")} onclick={closeMenu}><HandCoinsIcon color="currentColor" weight="bold" size={24} /><span>Support</span></a>
-          </div>
-        </div>
-    </nav>
-
-    <button class:open={menuOpen} class="menu-backdrop" type="button" aria-label="Close menu" onclick={closeMenu}></button>
+<header class="wrap">
+	<a class="brand" href="{base}/"><Name /></a>
+	<nav>
+		{#each ['Wiki', 'News', 'Backstory', 'Support'] as label}
+			<a href="{base}/{label.toLowerCase()}/">{label}</a>
+		{/each}
+	</nav>
+	<a href="https://github.com/saltnpepper97/halley" aria-label="GitHub">
+		<GithubLogoIcon weight="fill" size={22} />
+	</a>
+	<button onclick={toggle} aria-label="Use {light ? 'dark' : 'light'} theme">
+		{#if light}<MoonIcon size={21} />{:else}<SunIcon size={22} />{/if}
+	</button>
 </header>
 
 <style>
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    padding: 0.75rem;
-  }
-
-  .topnav {
-    position: relative;
-    overflow: hidden;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 1rem;
-    width: min(100%, var(--page-max-width));
-    margin-inline: auto;
-    padding: 0.7rem 0.85rem 0.7rem 1.25rem;
-    background:
-      rgba(9, 15, 25, 0.84);
-    border: 1px solid var(--border-1);
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-1);
-    backdrop-filter: blur(16px);
-  }
-
-  .nav-menu {
-    display: contents;
-  }
-
-  .menu-toggle,
-  .menu-backdrop,
-  .mobile-drawer-brand {
-    display: none;
-  }
-
-
-  .nav-left {
-    justify-self: start;
-  }
-
-  .nav-center {
-    display: flex;
-    justify-content: center;
-    gap: 0.35rem;
-    padding: 0.24rem;
-    background: rgba(2, 5, 9, 0.28);
-    border: 1px solid rgba(210, 229, 240, 0.075);
-    border-radius: var(--radius-md);
-  }
-
-  .links {
-    position: relative;
-    padding: 0.5rem 0.7rem;
-    color: var(--text-2);
-    font-size: 0.92rem;
-    font-weight: 500;
-    border-radius: var(--radius-sm);
-    transition:
-      color 160ms ease,
-      background 160ms ease;
-  }
-
-
-  .links:hover {
-    color: var(--text-1);
-    background: rgba(246, 239, 231, 0.06);
-  }
-
-  .links.active {
-    color: var(--text-1);
-    background: rgba(246, 239, 231, 0.08);
-  }
-
-
-  :global(:root[data-theme="light"]) .links {
-    color: var(--text-2);
-    background: transparent;
-  }
-
-  :global(:root[data-theme="light"]) .nav-center {
-    background: rgba(255, 255, 255, 0.28);
-    border-color: rgba(38, 27, 20, 0.1);
-  }
-
-  :global(:root[data-theme="light"]) .links.active {
-    color: var(--text-1);
-    background: rgba(38, 27, 20, 0.08);
-  }
-
-  :global(:root[data-theme="light"]) .links:hover {
-    color: var(--text-1);
-    background: rgba(38, 27, 20, 0.08);
-  }
-
-  .nav-right {
-    justify-self: end;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .brand {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    font-family: "Sora";
-    font-weight: 700;
-    font-size: 1.5rem;
-    line-height: 1;
-    letter-spacing: -0.05em;
-    text-decoration: none;
-  }
-
-  a {
-    text-decoration: none;
-  }
-
-  .theme-toggle,
-  .github {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 2.65rem;
-    min-height: 2.65rem;
-    color: var(--text-1);
-    background: rgba(246, 239, 231, 0.06);
-    border: 1px solid var(--border-1);
-    padding: 0.5rem;
-    border-radius: var(--radius-xl);
-    transition:
-      border-color 160ms ease,
-      color 160ms ease,
-      background 160ms ease,
-      transform 160ms ease;
-  }
-
-  .theme-toggle {
-    gap: 0.42rem;
-    padding-inline: 0.75rem;
-    font-weight: 800;
-  }
-
-  .theme-toggle span {
-    font-size: 0.86rem;
-  }
-
-  .theme-toggle:hover,
-  .github:hover {
-      color: var(--accent-soft);
-      background: rgba(var(--accent-rgb), 0.1);
-      border-color: var(--border-2);
-      transform: translateY(-1px);
-  }
-
-  .support {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    min-height: 2.65rem;
-    padding: 0.55rem 0.95rem;
-    color: var(--on-accent);
-    font-weight: 600;
-    background: var(--accent);
-    border-radius: var(--radius-md);
-    transition:
-      box-shadow 160ms ease,
-      transform 160ms ease,
-      filter 160ms ease;
-  }
-
-  .support:hover {
-      color: var(--on-accent);
-      background: var(--accent-soft);
-  }
-
-  @media (max-width: 880px) {
-    .site-header {
-      position: fixed;
-      top: 0.75rem;
-      right: 0.75rem;
-      z-index: 60;
-      padding: 0;
-      pointer-events: none;
-    }
-
-    .topnav {
-      display: block;
-      overflow: visible;
-      width: auto;
-      margin: 0;
-      padding: 0;
-      background: transparent;
-      border: 0;
-      border-radius: 0;
-      box-shadow: none;
-      pointer-events: none;
-      backdrop-filter: none;
-    }
-
-    :global(:root[data-theme="light"]) .topnav {
-      background: transparent;
-      border: 0;
-      box-shadow: none;
-      backdrop-filter: none;
-    }
-
-    .topnav::before,
-    .nav-left {
-      display: none;
-    }
-
-    .menu-toggle {
-      position: relative;
-      z-index: 61;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 2.8rem;
-      min-height: 2.8rem;
-      padding: 0;
-      color: var(--text-1);
-      background:
-        rgba(16, 23, 34, 0.9);
-      border: 1px solid var(--border-1);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-1), inset 0 1px 0 rgba(246, 239, 231, 0.08);
-      font-family: var(--font-display);
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      pointer-events: auto;
-      backdrop-filter: blur(16px);
-    }
-
-    .menu-toggle:hover {
-      border-color: var(--border-2);
-      color: var(--accent-soft);
-    }
-
-    :global(:root[data-theme="light"]) .menu-toggle {
-      color: var(--accent-deep);
-      background:
-        rgba(243, 238, 231, 0.92);
-      border-color: rgba(38, 27, 20, 0.18);
-      box-shadow:
-        0 14px 34px rgba(54, 37, 26, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.72);
-    }
-
-    :global(:root[data-theme="light"]) .menu-toggle:hover {
-      color: var(--on-accent);
-      background: var(--accent);
-      border-color: rgba(94, 31, 9, 0.32);
-      box-shadow:
-        0 14px 34px rgba(54, 37, 26, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
-
-    .menu-backdrop.open {
-      position: fixed;
-      inset: 0;
-      z-index: 30;
-      display: block;
-      background: rgba(3, 6, 10, 0.42);
-      border: 0;
-      pointer-events: auto;
-      backdrop-filter: blur(2px);
-    }
-
-    .nav-menu {
-      position: fixed;
-      top: 0.5rem;
-      right: 0.5rem;
-      bottom: 0.5rem;
-      z-index: 40;
-      display: grid;
-      align-content: start;
-      gap: 1rem;
-      width: min(20rem, calc(100vw - 1rem));
-      padding: 1rem;
-      overflow-y: auto;
-      background:
-        rgba(16, 23, 34, 0.94);
-      border: 1px solid var(--border-1);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-1);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateX(calc(100% + 1rem));
-      visibility: hidden;
-      transition:
-        opacity 180ms ease,
-        transform 180ms ease,
-        visibility 0s linear 180ms;
-      overscroll-behavior: contain;
-      backdrop-filter: blur(18px) saturate(140%);
-    }
-
-    :global(:root[data-theme="light"]) .menu-backdrop.open {
-      background: rgba(38, 27, 20, 0.18);
-    }
-
-    :global(:root[data-theme="light"]) .nav-menu {
-      background:
-        rgba(243, 238, 231, 0.96);
-      border-color: rgba(38, 27, 20, 0.16);
-      box-shadow:
-        0 22px 56px rgba(54, 37, 26, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.72);
-    }
-
-    .mobile-drawer-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      color: var(--text-1);
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.05em;
-    }
-
-    .nav-menu.open {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateX(0);
-      visibility: visible;
-      transition-delay: 0s;
-    }
-
-    .nav-center {
-      display: grid;
-      gap: 0.35rem;
-      justify-content: stretch;
-      min-width: 0;
-      padding: 0;
-      background: transparent;
-      border: 0;
-    }
-
-    .nav-center::-webkit-scrollbar {
-      display: none;
-    }
-
-    .links {
-      padding: 0.75rem 0.85rem;
-      border: 1px solid transparent;
-      background: rgba(246, 239, 231, 0.035);
-    }
-
-    :global(:root[data-theme="light"]) .links {
-      background: rgba(255, 255, 255, 0.34);
-      border-color: rgba(38, 27, 20, 0.1);
-    }
-
-    :global(:root[data-theme="light"]) .links:hover {
-      background: rgba(38, 27, 20, 0.08);
-      border-color: rgba(184, 63, 17, 0.22);
-    }
-
-    :global(:root[data-theme="light"]) .nav-center {
-      background: transparent;
-      border: 0;
-    }
-
-    :global(:root[data-theme="light"]) .links.active {
-      background: rgba(184, 63, 17, 0.08);
-      border-color: rgba(184, 63, 17, 0.28);
-    }
-
-    .links:hover {
-      border-color: var(--border-2);
-    }
-
-    .links.active {
-      border-color: var(--border-2);
-      background: rgba(255, 106, 42, 0.08);
-    }
-
-    .nav-right {
-      display: grid;
-      justify-self: stretch;
-      justify-content: stretch;
-      gap: 0.45rem;
-    }
-
-    .theme-toggle,
-    .github {
-      justify-content: flex-start;
-      width: 100%;
-    }
-
-    .support {
-      width: 100%;
-      padding-inline: 0.75rem;
-    }
-
-    .github::after {
-      content: "GitHub";
-      margin-left: 0.5rem;
-      font-weight: 800;
-    }
-
-    .theme-toggle::after {
-      content: " theme";
-      font-weight: 800;
-    }
-
-  }
-
-  @media (max-width: 520px) {
-    .site-header {
-      top: 0.5rem;
-      right: 0.5rem;
-    }
-
-    .topnav {
-      padding: 0;
-    }
-
-    .brand {
-      font-size: 1.25rem;
-    }
-
-    .theme-toggle,
-    .github,
-    .support {
-      min-width: 2.35rem;
-      min-height: 2.35rem;
-      padding: 0.45rem;
-      border-radius: var(--radius-lg);
-    }
-
-    .links {
-      padding: 0.7rem 0.75rem;
-      font-size: 0.88rem;
-    }
-  }
+	header,
+	nav,
+	a,
+	button {
+		display: flex;
+		align-items: center;
+	}
+	header {
+		height: var(--header-height);
+		gap: 1rem;
+		font-size: var(--small);
+		position: relative;
+		z-index: 3;
+	}
+	nav {
+		gap: clamp(1rem, 2.6vw, 3rem);
+		margin-right: 1.6rem;
+		color: var(--text-2);
+	}
+	.brand {
+		font: 480 1.8rem/1 var(--font-display);
+		letter-spacing: -0.03em;
+		margin-right: auto;
+	}
+	button {
+		padding: 6px;
+	}
+	@media (max-width: 960px) {
+		header {
+			flex-wrap: wrap;
+			align-content: center;
+			gap: 0.9rem;
+		}
+		nav {
+			order: 1;
+			gap: 0.35rem;
+			font-size: min(0.875rem, 4.6vw);
+			width: 100%;
+			margin: 0;
+			justify-content: space-between;
+		}
+	}
 </style>

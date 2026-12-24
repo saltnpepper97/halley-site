@@ -179,15 +179,15 @@ halleyctl cluster info current --json`;
     gap: 0.85rem;
     min-width: 0;
     padding: clamp(1rem, 3vw, 1.35rem);
-    background: rgba(9, 13, 18, 0.5);
+    background: var(--surface);
     border: 1px solid var(--border-1);
     border-radius: var(--radius-lg);
   }
 
   .card-kicker {
-    color: var(--accent-soft);
-    font-family: var(--font-display);
-    font-weight: 800;
+    color: var(--accent);
+    font-family: var(--font-body);
+    font-weight: 560;
   }
 
   .card-kicker {
@@ -201,7 +201,7 @@ halleyctl cluster info current --json`;
     align-items: start;
     gap: clamp(1rem, 3vw, 1.5rem);
     background:
-      rgba(9, 13, 18, 0.5);
+      var(--surface);
   }
 
   .socket-copy {
@@ -215,17 +215,17 @@ halleyctl cluster info current --json`;
     gap: 0.35rem;
     min-width: 0;
     padding: 0.85rem 0.95rem;
-    background: rgba(255, 106, 42, 0.075);
-    border: 1px solid rgba(255, 106, 42, 0.16);
+    background: var(--raised);
+    border: 1px solid var(--border-1);
     border-radius: var(--radius-md);
   }
 
   .socket-path span,
   .socket-note strong {
-    color: var(--accent-soft);
-    font-family: var(--font-display);
+    color: var(--accent);
+    font-family: var(--font-body);
     font-size: 0.76rem;
-    font-weight: 800;
+    font-weight: 560;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
@@ -239,7 +239,7 @@ halleyctl cluster info current --json`;
     display: grid;
     gap: 0.35rem;
     padding-left: 0.9rem;
-    border-left: 2px solid rgba(125, 220, 255, 0.38);
+    border-left: 2px solid var(--border-1);
   }
 
   .socket-note span {
@@ -266,8 +266,8 @@ halleyctl cluster info current --json`;
     align-items: center;
     gap: 0.75rem;
     padding: 0.7rem 0.75rem;
-    background: rgba(246, 239, 231, 0.035);
-    border: 1px solid rgba(246, 239, 231, 0.06);
+    background: var(--raised);
+    border: 1px solid var(--border-1);
     border-radius: var(--radius-md);
   }
 
@@ -281,12 +281,12 @@ halleyctl cluster info current --json`;
     justify-content: center;
     min-height: 1.65rem;
     padding: 0.18rem 0.45rem;
-    color: var(--ion);
-    background: rgba(125, 220, 255, 0.09);
-    border: 1px solid rgba(125, 220, 255, 0.16);
+    color: var(--text-2);
+    background: var(--raised);
+    border: 1px solid var(--border-1);
     border-radius: var(--radius-sm);
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: 560;
     letter-spacing: 0.08em;
     line-height: 1;
     text-align: center;
@@ -310,7 +310,7 @@ halleyctl cluster info current --json`;
     display: grid;
     gap: 0.45rem;
     padding: 0.9rem;
-    background: rgba(9, 13, 18, 0.5);
+    background: var(--surface);
     border: 1px solid var(--border-1);
     border-radius: var(--radius-md);
   }
@@ -322,7 +322,7 @@ halleyctl cluster info current --json`;
   }
 
   code {
-    color: var(--accent-soft);
+    color: var(--accent);
     font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
     font-size: 0.9em;
     overflow-wrap: anywhere;
@@ -337,8 +337,8 @@ halleyctl cluster info current --json`;
 
   .field-list code {
     padding: 0.28rem 0.48rem;
-    background: rgba(255, 106, 42, 0.1);
-    border: 1px solid rgba(255, 106, 42, 0.14);
+    background: var(--raised);
+    border: 1px solid var(--border-1);
     border-radius: var(--radius-sm);
   }
 

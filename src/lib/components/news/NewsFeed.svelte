@@ -72,7 +72,7 @@
     min-height: clamp(32rem, 62vh, 46rem);
     padding: clamp(1.4rem, 4vw, 2.6rem);
     background:
-      rgba(16, 23, 34, 0.72);
+      var(--surface);
   }
 
   .feed-heading {
@@ -127,173 +127,12 @@
     border-left: 1px solid var(--border-1);
   }
 
-  /* Cards ---------------------------------------------------------------- */
 
-  .feed-card {
-    position: relative;
-    overflow: hidden;
-    display: grid;
-    gap: 0.7rem;
-    padding: clamp(1.05rem, 3vw, 1.5rem);
-    background: rgba(9, 13, 18, 0.58);
-    border: 1px solid var(--border-1);
-    border-radius: var(--radius-lg);
-    transition:
-      border-color 160ms ease,
-      box-shadow 160ms ease,
-      transform 160ms ease;
-  }
-
-  .feed-card:hover {
-    color: var(--text-1);
-    border-color: var(--border-2);
-    box-shadow: var(--glow-1);
-  }
-
-  .card-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.65rem 1rem;
-  }
-
-  /*
-    Metadata. The kind is a small tinted tag keyed off --chip-rgb; the version
-    is plain text beside it.
-  */
-  .kind {
-    --chip-rgb: var(--accent-rgb);
-    display: inline-flex;
-    align-items: center;
-    padding: 0.15rem 0.55rem;
-    color: rgb(var(--chip-rgb));
-    background: rgba(var(--chip-rgb), 0.1);
-    border: 1px solid rgba(var(--chip-rgb), 0.3);
-    border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-  }
-
-  .version {
-    margin-left: auto;
-    color: var(--text-2);
-    font-family: var(--font-display);
-    font-size: 0.95rem;
-    font-weight: 600;
-  }
-
-  .kind-patch {
-    --chip-rgb: var(--ion-rgb);
-  }
-
-  /* Nothing has shipped yet, so the tag stays provisional. */
-  .kind-preview {
-    color: var(--text-2);
-    background: transparent;
-    border-style: dashed;
-    border-color: var(--border-1);
-  }
-
-  h2 {
-    font-size: clamp(1.45rem, 3vw, 2.2rem);
-    letter-spacing: -0.03em;
-  }
-
-  .summary {
-    color: var(--text-2);
-    font-size: 1.02rem;
-    line-height: 1.55;
-  }
-
-  .card-foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
-    margin-top: 0.2rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--border-1);
-  }
-
-  .card-foot time {
-    color: var(--text-3);
-    font-size: 0.85rem;
-  }
-
-  .read {
-    color: var(--accent);
-    font-size: 0.88rem;
-    font-weight: 600;
-    transition: transform 160ms ease;
-  }
-
-  .feed-card:hover .read {
-    transform: translateX(3px);
-  }
-
-  /* Light theme ---------------------------------------------------------- */
-
-  :global(:root[data-theme="light"]) .news-feed {
-    background:
-      rgba(255, 250, 244, 0.9);
-  }
-
-  :global(:root[data-theme="light"]) .feed-card {
-    background: rgba(255, 255, 255, 0.46);
-    border-color: rgba(38, 27, 20, 0.13);
-    box-shadow: 0 12px 28px rgba(54, 37, 26, 0.08);
-  }
-
-  :global(:root[data-theme="light"]) .day-posts {
-    border-left-color: rgba(38, 27, 20, 0.15);
-  }
-
-  /* Responsive ----------------------------------------------------------- */
-
-  @media (max-width: 720px) {
-    .news-feed {
-      min-height: auto;
-    }
-
-    .day {
-      grid-template-columns: 1fr;
-      gap: 0.85rem;
-    }
-
-    .day-rail {
-      position: static;
-      padding-top: 0;
-    }
-
-    .day-posts {
-      padding-left: 0;
-      border-left: none;
-    }
-  }
-
-  @media (max-width: 520px) {
-    .news-feed {
-      padding: 1rem;
-      border-radius: var(--radius-md);
-    }
-
-    h1 {
-      font-size: clamp(2.35rem, 14vw, 3.4rem);
-    }
-
-    .feed-card {
-      padding: 0.95rem;
-    }
-
-    .version-label {
-      display: none;
-    }
-
-    h2 {
-      font-size: clamp(1.3rem, 8vw, 1.9rem);
-    }
-  }
+ .feed-card{display:grid;gap:.65rem;border-bottom:1px solid var(--border-1);padding:0 0 2rem}
+ .card-top,.card-foot{display:flex;gap:.75rem;font-size:var(--small);color:var(--text-3)}
+ .card-foot{justify-content:space-between;flex-wrap:wrap}
+ .read{color:var(--accent)}
+ .news-feed{background:none;border:0;padding-inline:0}
+ h2{font-size:clamp(1.6rem,3vw,2.7rem)}
+ @media(max-width:700px){.day{display:block}.day-rail{display:none}.day-posts{padding:0;border:0}}
 </style>

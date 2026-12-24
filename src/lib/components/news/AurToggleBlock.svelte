@@ -62,6 +62,7 @@
   </div>
 
   <pre><code>{code}</code></pre>
+  <noscript><pre><code>{paru}</code></pre></noscript>
 </div>
 
 <style>
@@ -69,10 +70,10 @@
     min-width: 0;
     overflow: hidden;
     color: var(--text-1);
-    background: rgba(3, 6, 10, 0.78);
-    border: 1px solid rgba(246, 239, 231, 0.08);
+    background: var(--surface);
+    border: 1px solid var(--border-1);
     border-radius: var(--radius-md);
-    box-shadow: inset 0 1px 0 rgba(246, 239, 231, 0.04);
+    box-shadow: var(--shadow-1);
   }
 
   .code-toolbar {
@@ -81,8 +82,8 @@
     justify-content: space-between;
     gap: 0.6rem;
     padding: 0.5rem 0.7rem 0.5rem 0.85rem;
-    background: rgba(246, 239, 231, 0.045);
-    border-bottom: 1px solid rgba(246, 239, 231, 0.06);
+    background: var(--raised);
+    border-bottom: 1px solid var(--border-1);
   }
 
   .toolbar-left {
@@ -94,9 +95,9 @@
 
   .label {
     color: var(--text-3);
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-size: 0.72rem;
-    font-weight: 800;
+    font-weight: 560;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     white-space: nowrap;
@@ -106,8 +107,8 @@
     display: inline-flex;
     gap: 0.15rem;
     padding: 0.15rem;
-    background: rgba(3, 6, 10, 0.5);
-    border: 1px solid rgba(246, 239, 231, 0.08);
+    background: var(--surface);
+    border: 1px solid var(--border-1);
     border-radius: var(--radius-sm);
   }
 
@@ -119,7 +120,7 @@
     border-radius: 2px;
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: 560;
     cursor: pointer;
     transition:
       color 160ms ease,
@@ -133,8 +134,8 @@
 
   .aur-toggle-btn.active {
     color: var(--text-1);
-    background: rgba(255, 106, 42, 0.16);
-    border-color: var(--border-2);
+    background: var(--raised);
+    border-color: var(--border-1);
   }
 
   .copy-btn {
@@ -142,11 +143,11 @@
     min-height: 2rem;
     padding: 0.26rem 0.58rem;
     color: var(--text-1);
-    background: rgba(255, 106, 42, 0.12);
-    border: 1px solid rgba(255, 106, 42, 0.24);
+    background: var(--raised);
+    border: 1px solid var(--border-1);
     border-radius: var(--radius-sm);
     font-size: 0.78rem;
-    font-weight: 700;
+    font-weight: 560;
     transition:
       background 160ms ease,
       border-color 160ms ease,
@@ -154,37 +155,9 @@
   }
 
   .copy-btn:hover {
-    background: rgba(255, 106, 42, 0.2);
-    border-color: rgba(255, 106, 42, 0.42);
+    background: var(--raised);
+    border-color: var(--border-1);
     transform: translateY(-1px);
-  }
-
-  :global(:root[data-theme="light"]) .code-toolbar {
-    background: rgba(38, 27, 20, 0.055);
-    border-color: rgba(38, 27, 20, 0.11);
-  }
-
-  :global(:root[data-theme="light"]) .aur-toggle {
-    background: rgba(38, 27, 20, 0.05);
-    border-color: rgba(38, 27, 20, 0.11);
-  }
-
-  :global(:root[data-theme="light"]) .aur-toggle-btn.active {
-    color: var(--accent-deep);
-    background: rgba(184, 63, 17, 0.12);
-    border-color: rgba(184, 63, 17, 0.3);
-  }
-
-  :global(:root[data-theme="light"]) .copy-btn {
-    color: var(--accent-deep);
-    background: rgba(184, 63, 17, 0.08);
-    border-color: rgba(184, 63, 17, 0.22);
-  }
-
-  :global(:root[data-theme="light"]) .copy-btn:hover {
-    color: var(--on-accent);
-    background: var(--accent-deep);
-    border-color: rgba(94, 31, 9, 0.36);
   }
 
   pre {

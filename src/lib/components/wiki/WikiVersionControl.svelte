@@ -56,14 +56,14 @@
     gap: 0.45rem;
     margin-bottom: 1rem;
     padding-bottom: 1rem;
-    border-bottom: 1px solid rgba(246, 239, 231, 0.08);
+    border-bottom: 1px solid var(--border-1);
   }
 
   .version-label {
     color: var(--text-3);
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-size: 0.72rem;
-    font-weight: 800;
+    font-weight: 560;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
@@ -83,8 +83,8 @@
     cursor: pointer;
     list-style: none;
     background:
-      rgba(246, 239, 231, 0.045);
-    border: 1px solid rgba(255, 106, 42, 0.2);
+      var(--raised);
+    border: 1px solid var(--border-1);
     border-radius: var(--radius-md);
   }
 
@@ -93,15 +93,15 @@
   }
 
   .version-main {
-    font-family: var(--font-display);
-    font-weight: 800;
+    font-family: var(--font-body);
+    font-weight: 560;
     letter-spacing: -0.03em;
   }
 
   .version-status {
-    color: var(--accent-soft);
+    color: var(--accent);
     font-size: 0.72rem;
-    font-weight: 800;
+    font-weight: 560;
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
@@ -121,7 +121,7 @@
     gap: 0.25rem;
     margin-top: 0.45rem;
     padding: 0.35rem;
-    background: rgba(9, 13, 18, 0.72);
+    background: var(--surface);
     border: 1px solid var(--border-1);
     border-radius: var(--radius-md);
   }
@@ -150,22 +150,7 @@
   .version-option:hover,
   .version-option.active {
     color: var(--text-1);
-    background: rgba(255, 106, 42, 0.12);
-  }
-
-  :global(:root[data-theme="light"]) .version-control {
-    border-bottom-color: rgba(38, 27, 20, 0.11);
-  }
-
-  :global(:root[data-theme="light"]) summary {
-    background:
-      rgba(255, 255, 255, 0.42);
-    border-color: rgba(184, 63, 17, 0.24);
-  }
-
-  :global(:root[data-theme="light"]) .version-list {
-    background: rgba(255, 255, 255, 0.5);
-    border-color: rgba(38, 27, 20, 0.12);
+    background: var(--raised);
   }
 
   @media (max-width: 520px) {

@@ -1,11 +1,9 @@
 <script lang="ts">
   import { browser } from "$app/environment";
-  import { base } from "$app/paths";
   import { page } from "$app/state";
   import CodeBlock from "$lib/components/CodeBlock.svelte";
   import { defaultWikiVersion, wikiVersionFromSearch } from "$lib/wiki/versions";
 
-  const withBase = (href: string) => `${base}${href}`;
 
   const activeVersion = () => browser ? wikiVersionFromSearch(page.url.searchParams) : defaultWikiVersion;
   const isV08 = () => activeVersion().value >= "0.8.0";
@@ -73,8 +71,7 @@ systemctl --user start xdg-desktop-portal-halley.service`;
       <li><code>xdg-desktop-portal-halley</code> plus <code>xdg-desktop-portal-gtk</code> for portal screenshot, screencast, and common dialog flows</li>
       <li>A Wayland terminal if using the default launch bindings</li>
       <li>
-        An app launcher such as <code>fuzzel</code> or <a class="req-link" href={withBase("/ecosystem/lift")}>Halley Lift</a>.
-        Both launch apps; Lift is Halley-native and also searches nodes, clusters, actions, and config over IPC
+        An app launcher such as <code>fuzzel</code>
       </li>
     </ul>
   </article>
@@ -258,7 +255,7 @@ systemctl --user start xdg-desktop-portal-halley.service`;
     min-width: 0;
     max-width: 100%;
     padding: clamp(1rem, 3vw, 1.45rem);
-    background: rgba(9, 13, 18, 0.5);
+    background: var(--surface);
     border: 1px solid var(--border-1);
     border-radius: var(--radius-lg);
   }
@@ -270,8 +267,8 @@ systemctl --user start xdg-desktop-portal-halley.service`;
 
   .requirements-card:target,
   .install-card:target {
-    border-color: var(--border-2);
-    box-shadow: var(--glow-1);
+    border-color: var(--border-1);
+    box-shadow: var(--shadow-1);
   }
 
   ul {
@@ -290,7 +287,7 @@ systemctl --user start xdg-desktop-portal-halley.service`;
   }
 
   li::marker {
-    color: var(--accent-soft);
+    color: var(--accent);
   }
 
   .optional-title {
@@ -299,8 +296,8 @@ systemctl --user start xdg-desktop-portal-halley.service`;
   }
 
   .req-link {
-    color: var(--accent-soft);
-    font-weight: 700;
+    color: var(--accent);
+    font-weight: 560;
     text-decoration: none;
   }
 
@@ -309,10 +306,10 @@ systemctl --user start xdg-desktop-portal-halley.service`;
   }
 
   .card-kicker {
-    color: var(--accent-soft);
-    font-family: var(--font-display);
+    color: var(--accent);
+    font-family: var(--font-body);
     font-size: 0.78rem;
-    font-weight: 800;
+    font-weight: 560;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
@@ -344,8 +341,8 @@ systemctl --user start xdg-desktop-portal-halley.service`;
 
   p code {
     padding: 0.12rem 0.35rem;
-    color: var(--accent-soft);
-    background: rgba(255, 106, 42, 0.1);
+    color: var(--accent);
+    background: var(--raised);
     border-radius: var(--radius-sm);
   }
 
@@ -360,16 +357,16 @@ systemctl --user start xdg-desktop-portal-halley.service`;
     gap: 0.45rem;
     min-width: 0;
     padding: 0.8rem;
-    background: rgba(246, 239, 231, 0.035);
-    border: 1px solid rgba(246, 239, 231, 0.06);
+    background: var(--raised);
+    border: 1px solid var(--border-1);
     border-radius: var(--radius-md);
   }
 
   .portal-panel span {
-    color: var(--accent-soft);
-    font-family: var(--font-display);
+    color: var(--accent);
+    font-family: var(--font-body);
     font-size: 0.76rem;
-    font-weight: 800;
+    font-weight: 560;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }

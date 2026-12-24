@@ -52,17 +52,17 @@
 
 <style>
   .wiki-search { margin-bottom: 1rem; }
-  label { display: block; margin-bottom: 0.4rem; color: var(--text-1); font-weight: 800; font-size: 0.9rem; }
+  label { display: block; margin-bottom: 0.4rem; color: var(--text-1); font-weight: 560; font-size: 0.9rem; }
   .search-field { position: relative; }
   .search-icon { position: absolute; left: 0.65rem; top: 50%; display: flex; transform: translateY(-50%); color: var(--text-3); pointer-events: none; }
-  input { width: 100%; min-width: 0; min-height: 2.65rem; padding: 0.55rem 2.1rem 0.55rem 2.05rem; color: var(--text-1); background: var(--surface-1, rgba(128,128,128,0.08)); border: 1px solid var(--border-1); border-radius: var(--radius-sm); font: inherit; font-size: 0.88rem; }
-  input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+  input { width: 100%; min-width: 0; min-height: 2.65rem; padding: 0.55rem 2.1rem 0.55rem 2.05rem; color: var(--text-1); background: var(--raised); border: 1px solid var(--border-1); border-radius: var(--radius-sm); font: inherit; font-size: 0.88rem; }
+  input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   input::-webkit-search-cancel-button { display: none; }
   button { position: absolute; right: 0.25rem; top: 0.25rem; width: 2.1rem; height: 2.1rem; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-2); font-size: 1.3rem; cursor: pointer; }
   .search-status { margin: 0.4rem 0 0; font-size: 0.76rem; line-height: 1.4; color: var(--text-3); }
   ul { display: grid; gap: 0.2rem; padding: 0; margin: 0.65rem 0 0; list-style: none; max-height: 24rem; overflow-y: auto; }
   a { display: grid; gap: 0.2rem; padding: 0.6rem; border-radius: var(--radius-sm); overflow-wrap: anywhere; }
-  a:hover { background: rgba(128,128,128,0.1); }
+  a:hover { background: var(--raised); }
   strong { font-size: 0.9rem; color: var(--text-1); }
   span { font-size: 0.73rem; line-height: 1.35; color: var(--text-2); }
 </style>

@@ -154,9 +154,8 @@
     gap: clamp(2rem, 6vw, 4rem);
     padding: clamp(1.5rem, 5vw, 4rem);
     background:
-      rgba(16, 23, 34, 0.7);
+      var(--surface);
   }
-
 
   .hero-copy {
     position: relative;
@@ -176,13 +175,12 @@
     line-height: 1.6;
   }
 
-
   /*
     Release details. Version is the headline; the kind tag is the only
     coloured element, keyed off --plate-rgb.
   */
   .release-plate {
-    --plate-rgb: var(--accent-rgb);
+
     position: relative;
     z-index: 1;
     align-self: start;
@@ -190,13 +188,9 @@
     gap: 0.35rem;
     width: 100%;
     padding: 1.1rem 1.2rem 0;
-    background: var(--chip-base);
+    background: var(--raised);
     border: 1px solid var(--border-1);
     border-radius: var(--radius-lg);
-  }
-
-  .plate-patch {
-    --plate-rgb: var(--ion-rgb);
   }
 
   .plate-head {
@@ -213,7 +207,7 @@
 
   .plate-version {
     color: var(--text-1);
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-size: clamp(1.9rem, 3vw, 2.4rem);
     font-weight: 650;
     line-height: 1.1;
@@ -239,10 +233,10 @@
   .plate-kind {
     display: inline-block;
     padding: 0.15rem 0.55rem;
-    color: rgb(var(--plate-rgb));
-    background: rgba(var(--plate-rgb), 0.1);
-    border: 1px solid rgba(var(--plate-rgb), 0.3);
-    border-radius: 999px;
+    color: var(--text-2);
+    background: var(--raised);
+    border: 1px solid var(--border-1);
+    border-radius: var(--radius-sm);
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.02em;
@@ -259,7 +253,7 @@
     display: grid;
     gap: clamp(1.5rem, 4vw, 2.5rem);
     padding: clamp(1.4rem, 4vw, 2.4rem);
-    background: rgba(16, 23, 34, 0.76);
+    background: var(--surface);
   }
 
   .intro-copy {
@@ -310,7 +304,7 @@
 
   .feature-card,
   .thanks-panel {
-    background: rgba(9, 13, 18, 0.52);
+    background: var(--surface);
     border: 1px solid var(--border-1);
     border-radius: var(--radius-lg);
   }
@@ -327,12 +321,12 @@
   }
 
   .feature-card:hover {
-    border-color: var(--border-2);
-    box-shadow: var(--glow-1);
+    border-color: var(--border-1);
+    box-shadow: var(--shadow-1);
   }
 
   .feature-card h3 {
-    color: var(--accent-soft);
+    color: var(--accent);
   }
 
   .install-grid {
@@ -350,7 +344,7 @@
   }
 
   li::marker {
-    color: var(--accent-soft);
+    color: var(--accent);
   }
 
   .thanks-panel {
@@ -358,32 +352,14 @@
     gap: 0.85rem;
     padding: clamp(1rem, 3vw, 1.5rem);
     background:
-      rgba(9, 13, 18, 0.52);
+      var(--surface);
   }
 
   .thanks-panel strong {
     color: var(--text-1);
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-size: clamp(1.35rem, 3vw, 2.1rem);
     letter-spacing: -0.04em;
-  }
-
-  :global(:root[data-theme="light"]) .release-hero {
-    background:
-      rgba(255, 250, 244, 0.9);
-  }
-
-
-  :global(:root[data-theme="light"]) .release-body,
-  :global(:root[data-theme="light"]) .feature-card,
-  :global(:root[data-theme="light"]) .thanks-panel {
-    background: rgba(255, 255, 255, 0.46);
-    border-color: rgba(38, 27, 20, 0.13);
-  }
-
-  :global(:root[data-theme="light"]) .thanks-panel {
-    background:
-      rgba(255, 255, 255, 0.46);
   }
 
   @media (max-width: 800px) {
@@ -447,7 +423,6 @@
     .summary {
       font-size: 1rem;
     }
-
 
     .feature-grid {
       grid-template-columns: 1fr;

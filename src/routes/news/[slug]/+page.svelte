@@ -2,7 +2,6 @@
   import { base } from "$app/paths";
   import BackLink from "$lib/components/BackLink.svelte";
   import ReleaseArticle from "$lib/components/news/ReleaseArticle.svelte";
-  import SiteHeader from "$lib/components/SiteHeader.svelte";
   import type { PageData } from "./$types";
 
   let { data }: { data: PageData } = $props();
@@ -15,7 +14,6 @@
 </svelte:head>
 
 <div class="news-page">
-  <SiteHeader />
 
   <main class="news-shell">
     <BackLink href={withBase("/news")} label="News" />

@@ -94,14 +94,14 @@
     display: grid;
     gap: 0.3rem;
     padding: 0.9rem 1rem;
-    background: rgba(125, 220, 255, 0.07);
-    border: 1px solid rgba(125, 220, 255, 0.17);
+    background: var(--raised);
+    border: 1px solid var(--border-1);
     border-radius: var(--radius-md);
   }
 
   .dependency-note strong {
-    color: var(--ion);
-    font-family: var(--font-display);
+    color: var(--text-2);
+    font-family: var(--font-body);
   }
 
   .section-card {
@@ -113,9 +113,7 @@
     min-height: 8rem;
     padding: 1rem 1rem 1.05rem;
     overflow: hidden;
-    background:
-      linear-gradient(180deg, rgba(255, 155, 84, 0.045), rgba(9, 13, 18, 0) 55%),
-      rgba(9, 13, 18, 0.5);
+    background: var(--surface);
     border: 1px solid var(--border-1);
     border-radius: var(--radius-lg);
     transition:
@@ -128,15 +126,15 @@
     position: absolute;
     inset: 0 0 auto 0;
     height: 2px;
-    background: linear-gradient(90deg, var(--accent-muted), var(--accent-soft) 45%, transparent);
+    background: var(--surface);
     opacity: 0.55;
     transition: opacity 180ms ease;
   }
 
   .section-card:hover {
     color: var(--text-1);
-    border-color: var(--border-2);
-    box-shadow: var(--glow-1);
+    border-color: var(--border-1);
+    box-shadow: var(--shadow-1);
   }
 
   .section-card:hover .card-accent {
@@ -153,9 +151,9 @@
   }
 
   .section-card code {
-    color: var(--accent-soft);
+    color: var(--accent);
     font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-    font-weight: 800;
+    font-weight: 560;
     line-height: 1.25;
     overflow-wrap: anywhere;
     white-space: normal;

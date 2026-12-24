@@ -21,13 +21,13 @@
     justify-self: start;
     gap: 0.4rem;
     color: var(--text-2);
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-size: 0.9rem;
-    font-weight: 800;
+    font-weight: 560;
     transition: color 160ms ease;
   }
 
   .back-link:hover {
-    color: var(--accent-soft);
+    color: var(--accent);
   }
 </style>

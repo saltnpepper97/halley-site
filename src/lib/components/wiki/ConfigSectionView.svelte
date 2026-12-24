@@ -86,14 +86,14 @@
     display: grid;
     gap: 0.25rem;
     padding: 0.9rem 1rem;
-    background: rgba(255, 106, 42, 0.08);
-    border: 1px solid rgba(255, 106, 42, 0.18);
+    background: var(--raised);
+    border: 1px solid var(--border-1);
     border-radius: var(--radius-md);
   }
 
   .note-card strong {
-    color: var(--accent-soft);
-    font-family: var(--font-display);
+    color: var(--accent);
+    font-family: var(--font-body);
   }
 
   .example-section {

@@ -1,6 +1,5 @@
 <script lang="ts">
   import NewsFeed from "$lib/components/news/NewsFeed.svelte";
-  import SiteHeader from "$lib/components/SiteHeader.svelte";
   import { sortedNewsPosts } from "$lib/news/releases";
 </script>
 
@@ -13,7 +12,6 @@
 </svelte:head>
 
 <div class="news-page">
-  <SiteHeader />
 
   <main class="news-shell">
     <NewsFeed posts={sortedNewsPosts} />

@@ -62,7 +62,7 @@
     gap: 0.65rem;
     align-content: start;
     padding: 1rem;
-    background: rgba(9, 13, 18, 0.52);
+    background: var(--surface);
     border: 1px solid var(--border-1);
     border-radius: var(--radius-lg);
   }
@@ -74,11 +74,6 @@
   h3 {
     font-size: 1.05rem;
     letter-spacing: -0.025em;
-  }
-
-  :global(:root[data-theme="light"]) .install-card {
-    background: rgba(255, 255, 255, 0.46);
-    border-color: rgba(38, 27, 20, 0.13);
   }
 
   @media (max-width: 520px) {
