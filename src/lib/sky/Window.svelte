@@ -290,9 +290,17 @@
 		border-radius: 50%;
 		width: 39%;
 		aspect-ratio: 1;
+		/* Measure from the centre to the rim, with a floor for small thumbnails. */
+		--pitch: max(4px, 4%);
+		--groove: color-mix(in srgb, var(--unfocused) 60%, var(--photo));
 		background:
-			radial-gradient(circle, var(--paper) 2%, var(--comet) 3% 26%, transparent 27%),
-			repeating-radial-gradient(var(--photo) 0 1%, var(--unfocused) 1.5% 2%);
+			radial-gradient(circle closest-side, var(--paper) 3%, var(--comet) 4% 37%, transparent 39% 89%, var(--photo) 100%),
+			repeating-radial-gradient(
+				circle closest-side in srgb,
+				var(--photo) 0,
+				var(--groove) calc(var(--pitch) / 2),
+				var(--photo) var(--pitch)
+			);
 	}
 	.track {
 		height: 0.7cqw;
