@@ -69,7 +69,7 @@
 				class:edge={['tiling', 'pins', 'workspaces', 'carry', 'browse', 'config'].includes(id)}
 				aria-hidden="true"
 			>
-				{#if scene.drawer}<div class="drawer" style:opacity={scene.drawer}></div>{/if}
+				{#if scene.drawer}<div class="handle" style:--visible={scene.drawer}></div>{/if}
 				{#if scene.pointer}<div
 						class="pointer"
 						style:transform="translate({scene.pointer * 8}cqw,-{scene.pointer * 4}cqw)"
@@ -207,26 +207,24 @@
 		}
 	}
 
-	.drawer {
+	.handle {
 		position: absolute;
-		right: 0;
-		top: 25%;
-		width: 11.25%;
-		height: 50%;
-		border: 1px solid var(--text-3);
-		z-index: 2;
-		background: var(--raised);
-		border-radius: var(--radius-md) 0 0 var(--radius-md);
-		box-shadow: var(--shadow-1);
+		right: 0.1171875%;
+		top: 47.5%;
+		width: max(var(--pixel), 0.15625%);
+		height: 5%;
+		z-index: 4;
+		border-radius: 2px;
+		background: var(--unfocused);
+		opacity: calc(0.4 * var(--visible));
 	}
-	.drawer:after {
+	.handle::before {
 		content: '';
 		position: absolute;
-		right: 0;
-		width: 2px;
-		top: 42%;
-		height: 16%;
-		background: var(--text-3);
+		inset: -1.875cqw;
+	}
+	.handle:hover {
+		opacity: calc(0.95 * var(--visible));
 	}
 	.pointer {
 		position: absolute;

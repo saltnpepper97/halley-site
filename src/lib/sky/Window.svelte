@@ -47,6 +47,7 @@
 <div
 	class="win"
 	style:--elevation={p.elevation ?? 1}
+	class:thumbnail={p.thumbnail === 1}
 	class:flush={p.elevation === 0}
 	style:opacity={1 - dim}
 	class:focus={p.focus}
@@ -58,7 +59,7 @@
 	style:--w={p.box.w / 25.6 + 'cqw'}
 	style:--h={p.box.h / 25.6 + 'cqw'}
 	style:z-index={p.layer ?? 1}
-	style:--round={((p.radius ?? 10) * scale) / 25.6 + 'cqw'}
+	style:--round={(p.thumbnail === 1 ? 8 : (p.radius ?? 10) * scale) / 25.6 + 'cqw'}
 >
 	<div class="client" class:darkroom={p.app === 'web' || p.app === 'photo'}>
 		{#if p.app === 'editor' || p.app === 'config'}
@@ -135,6 +136,9 @@
 			0 calc(0.4cqw * var(--elevation)) var(--cast),
 			0 0.75cqw 1cqw var(--cast),
 			0 3cqw 5cqw var(--cast);
+	}
+	.thumbnail {
+		--stroke: max(var(--pixel), 0.1171875cqw);
 	}
 	.win.flush {
 		box-shadow: none;
@@ -294,7 +298,13 @@
 		--pitch: max(4px, 4%);
 		--groove: color-mix(in srgb, var(--unfocused) 60%, var(--photo));
 		background:
-			radial-gradient(circle closest-side, var(--paper) 3%, var(--comet) 4% 37%, transparent 39% 89%, var(--photo) 100%),
+			radial-gradient(
+				circle closest-side,
+				var(--paper) 3%,
+				var(--comet) 4% 37%,
+				transparent 39% 89%,
+				var(--photo) 100%
+			),
 			repeating-radial-gradient(
 				circle closest-side in srgb,
 				var(--photo) 0,

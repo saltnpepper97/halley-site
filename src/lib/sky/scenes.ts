@@ -40,19 +40,23 @@ export function workspaces(t: number): Scene {
 	};
 }
 export function carry(t: number): Scene {
-	const lift = ease(t, 0.07, 0.32),
+	const lift = 1 - (1 - Math.min(1, Math.max(0, (t - 0.07) / 0.25))) ** 3,
 		shift = ease(t, 0.39, 0.63),
 		drop = ease(t, 0.71, 0.96);
 	const home = rect(1050, 355, 980, 790);
 	const thumb = zoom(home, 260 / home.w);
-	const box = mix(mix(home, { ...thumb, x: 2286 }, lift), rect(790, 325, 980, 790), drop);
+	const box = mix(
+		mix(home, { ...thumb, x: 2286, y: 720 - thumb.h / 2 }, lift),
+		rect(790, 325, 980, 790),
+		drop,
+	);
 	return {
 		keys: t < 0.38 ? 'Mod C' : t < 0.7 ? 'Mod 2' : 'Mod Shift C',
 		drawer: lift - drop,
 		panes: [
 			pane('web', slide(rect(95, 105, 1590, 1140), -shift), lift === 1),
 			pane('editor', slide(rect(55, 115, 805, 1160), 1 - shift), drop === 0),
-			{ ...pane('photo', box, !lift || drop === 1, box.w / home.w), layer: 3 },
+			{ ...pane('photo', box, !lift || drop === 1, box.w / home.w), layer: 3, thumbnail: lift - drop },
 		].filter(visible),
 	};
 }

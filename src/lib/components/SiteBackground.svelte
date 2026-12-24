@@ -3,7 +3,12 @@
 	import { onMount } from 'svelte';
 	import { sky } from '../sky/sky';
 	let near: HTMLElement, canvas: HTMLCanvasElement, far: HTMLElement, chart: HTMLElement;
-	$effect(() => sky(canvas, far, chart, near, page.route.id === '/'));
+	let wiki = $derived(page.route.id?.split('/')[1] === 'wiki');
+	$effect(() => {
+		if (!wiki) return sky(canvas, far, chart, near, page.route.id === '/');
+		far.style.transform = chart.style.transform = near.style.transform = '';
+		canvas.hidden = true;
+	});
 	let asleep = $state(true);
 	onMount(() => {
 		const update = () => (asleep = document.hidden);
@@ -13,9 +18,9 @@
 	});
 </script>
 
-<div aria-hidden="true" class:reading={page.route.id !== '/'} class:asleep>
+<div aria-hidden="true" class:reading={page.route.id !== '/'} class:asleep class:wiki>
 	<i bind:this={far}>
-		{#each Array(24) as _}<em><s></s></em>{/each}
+		{#if !wiki}{#each Array(24) as _}<em><s></s></em>{/each}{/if}
 	</i>
 	<section bind:this={chart}></section>
 	<span bind:this={near}></span><canvas bind:this={canvas}></canvas><b></b>
@@ -129,13 +134,15 @@
 			opacity: 0.36;
 		}
 	}
-	div:not(.reading) b {
+	div:not(.reading) b,
+	.wiki b {
 		display: none;
 	}
 	i,
 	section {
 		will-change: transform;
 	}
+	.wiki span,
 	.asleep span,
 	.asleep b {
 		animation-play-state: paused;

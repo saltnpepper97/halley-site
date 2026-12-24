@@ -28,6 +28,7 @@ export type Pane = {
 	title?: string;
 	highlight?: number;
 	layer?: number;
+	thumbnail?: number;
 	radius?: number;
 	gap?: number;
 	tone?: string;
