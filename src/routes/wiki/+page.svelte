@@ -1,13 +1,8 @@
 <script lang="ts">
-  import WikiGettingStarted from "$lib/components/wiki/WikiGettingStarted.svelte";
+	import Guide from '$lib/wiki/Guide.svelte';
 </script>
 
-<svelte:head>
-  <title>Wiki | Halley</title>
-  <meta
-    name="description"
-    content="Halley wiki: install guides and project documentation for the Wayland compositor."
-  />
-</svelte:head>
-
-<WikiGettingStarted />
+<Guide
+	title="Halley wiki"
+	description="Install Halley, learn the keys and look up settings, actions and commands for 0.10.0."
+/>

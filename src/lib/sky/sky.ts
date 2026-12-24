@@ -1,3 +1,4 @@
+import { constellation } from './constellation';
 import { flight } from './orbit';
 import { dust } from './comet';
 
@@ -8,6 +9,12 @@ export function sky(
 	near: HTMLElement,
 	home: boolean,
 ) {
+	const figure = constellation(far);
+	let mouse = false,
+		scroll = scrollY;
+	function track() {
+		scroll = scrollY;
+	}
 	const render = home ? dust(canvas) : undefined;
 	let ceiling = 0,
 		headerHeight = 0;
@@ -27,6 +34,8 @@ export function sky(
 		headerHeight = header?.offsetHeight ?? 0;
 		w = innerWidth;
 		h = innerHeight;
+		figure.resize(w, h);
+		if (motion.matches) figure.draw(0.71 * w, 0.36 * h, -0.28, 10);
 		const title = document.querySelector('.hero h1');
 		ceiling = title
 			? title.getBoundingClientRect().bottom + scrollY - Math.max(38, w * 0.045)
@@ -37,11 +46,13 @@ export function sky(
 	if (hero) observer.observe(hero);
 	if (header) observer.observe(header);
 	function pointer(e: PointerEvent) {
-		if (e.pointerType === 'touch') return;
+		mouse = e.pointerType !== 'touch';
+		if (!mouse) return;
 		tx = e.clientX / w - 0.5;
 		ty = e.clientY / h - 0.5;
 	}
 	function center() {
+		mouse = false;
 		tx = ty = 0;
 	}
 	function draw(now: number) {
@@ -60,29 +71,38 @@ export function sky(
 			far.style.transform = 'translate(' + dx * 9 + 'px,' + dy * 9 + 'px)';
 			chart.style.transform = 'translate(' + dx * 17 + 'px,' + dy * 17 + 'px)';
 		}
-		const path = flight(time, w, h, ceiling, headerHeight);
-		const show = !!render && scrollY < h && path.visible && path.y - scrollY + 140 * path.scale > 0;
-		canvas.hidden = !show;
-		if (show) {
-			const left = path.x + dx * 6;
-			const top = path.y - scrollY + dy * 6;
-			canvas.style.transform = `translate(${left}px,${top}px) rotate(${path.angle}rad) scale(${path.scale}) translate(-80px,-124px)`;
-			render(time, path.bend);
-		}
+		const phase = time * 0.19 + scroll * 0.0013;
+		const u = mouse ? x + 0.5 : 0.57 + 0.26 * Math.sin(phase);
+		const v = mouse ? y + 0.5 : 0.43 + 0.22 * Math.cos(phase * 0.74);
+		figure.draw(w * u, h * v, (u - v) * 0.9 + Math.sin(scroll * 0.002) * 0.4, dt);
+		if (render && scroll < h) {
+			const path = flight(time, w, h, ceiling, headerHeight);
+			const show = path.visible && path.y - scroll + 140 * path.scale > 0;
+			if (canvas.hidden === show) canvas.hidden = !show;
+			if (show) {
+				const left = path.x + dx * 6;
+				const top = path.y - scroll + dy * 6;
+				canvas.style.transform = `translate(${left}px,${top}px) rotate(${path.angle}rad) scale(${path.scale}) translate(-80px,-124px)`;
+				render(time, path.bend);
+			}
+		} else if (!canvas.hidden) canvas.hidden = true;
 		frame = requestAnimationFrame(draw);
 	}
 	function sync() {
 		cancelAnimationFrame(frame);
 		const active = !document.hidden && !motion.matches;
 		canvas.parentElement?.classList.toggle('live', !motion.matches);
+		if (!render) canvas.hidden = true;
+		track();
+		resize();
 		if (active) {
-			resize();
 			last = performance.now();
 			draw(last);
 		} else if (motion.matches) {
 			near.style.transform = far.style.transform = chart.style.transform = '';
 		}
 	}
+	window.addEventListener('scroll', track, { passive: true });
 	window.addEventListener('resize', resize);
 	window.addEventListener('pointermove', pointer);
 	document.addEventListener('pointerleave', center);
@@ -92,6 +112,7 @@ export function sky(
 	return () => {
 		cancelAnimationFrame(frame);
 		observer.disconnect();
+		window.removeEventListener('scroll', track);
 		window.removeEventListener('resize', resize);
 		window.removeEventListener('pointermove', pointer);
 		document.removeEventListener('pointerleave', center);

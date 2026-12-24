@@ -14,7 +14,9 @@
 </script>
 
 <div aria-hidden="true" class:reading={page.route.id !== '/'} class:asleep>
-	<i bind:this={far}></i>
+	<i bind:this={far}>
+		{#each Array(24) as _}<em><s></s></em>{/each}
+	</i>
 	<section bind:this={chart}></section>
 	<span bind:this={near}></span><canvas bind:this={canvas}></canvas><b></b>
 </div>
@@ -41,6 +43,37 @@
 		width: calc(100% + 32px);
 		height: calc(100% + 32px);
 		opacity: 0.79;
+	}
+	em,
+	s,
+	em::before {
+		position: absolute;
+		left: 0;
+		top: 0;
+		pointer-events: none;
+	}
+	em {
+		opacity: 0;
+	}
+	em::before {
+		content: '';
+		width: 2.25px;
+		height: 2.25px;
+		transform: translate(-50%, -50%);
+		background: currentColor;
+		border-radius: 50%;
+	}
+	em:nth-child(3n)::before {
+		width: 3.3px;
+		height: 3.3px;
+	}
+	s {
+		width: 100px;
+		height: 1px;
+		top: -0.5px;
+		transform-origin: 0 50%;
+		background: currentColor;
+		opacity: 0.82;
 	}
 	section {
 		inset: -16px;
@@ -85,10 +118,10 @@
 	}
 	i,
 	span {
-		background: var(--stars) center / max(1320px, 100%) auto repeat;
+		background: var(--stars) center / max(1320px, 100%, calc(162.5vh + 52px)) auto no-repeat;
 	}
 	span {
-		background-size: 2200px auto;
+		background-size: max(2200px, 100%, calc(162.5vh + 98px)) auto;
 		background-position: 24% 78%;
 	}
 	@keyframes twinkle {

@@ -10,6 +10,10 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	<meta property="og:image" content="https://saltnpepper97.github.io/halley-site/share.jpg" /><meta
+		name="twitter:card"
+		content="summary_large_image"
+	/>
 </svelte:head>
 
 <SiteBackground /><SiteHeader />

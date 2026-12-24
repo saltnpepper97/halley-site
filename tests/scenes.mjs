@@ -133,3 +133,9 @@ test('customisation keeps both seams and the outer margins equal', () => {
 	}
 	assert.notEqual(config(0).panes[1].tone, config(1).panes[1].tone);
 });
+
+test('the Field can cross the sides without covering the caption below', () => {
+	for (let i = 0; i <= 300; i++) {
+		for (const { box } of field(i / 300).panes) assert.ok(box.y + box.h <= 1440);
+	}
+});

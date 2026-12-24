@@ -46,19 +46,21 @@
 
 <div
 	class="win"
+	style:--elevation={p.elevation ?? 1}
+	class:flush={p.elevation === 0}
 	style:opacity={1 - dim}
 	class:focus={p.focus}
-	style:--frame={p.tone ? 'var(--' + p.tone + ')' : undefined}
+	style:--frame={p.focus ? 'var(--comet)' : p.tone ? 'var(--' + p.tone + ')' : undefined}
 	class:custom={!!p.tone}
 	class:lift={scale < 1 && !p.card}
-	style:width={p.box.w / scale / 25.6 + '%'}
-	style:height={p.box.h / scale / 14.4 + '%'}
-	style:transform="translate({p.box.x / 25.6}cqw, {p.box.y / 25.6}cqw) scale({scale})"
+	style:--x={p.box.x / 25.6 + 'cqw'}
+	style:--y={p.box.y / 25.6 + 'cqw'}
+	style:--w={p.box.w / 25.6 + 'cqw'}
+	style:--h={p.box.h / 25.6 + 'cqw'}
 	style:z-index={p.layer ?? 1}
-	style:--caption={'max(' + 2.3 / scale + 'cqw, ' + 10 / scale + 'px)'}
-	style:--round={(p.radius ?? 10) / 25.6 + 'cqw'}
+	style:--round={((p.radius ?? 10) * scale) / 25.6 + 'cqw'}
 >
-	<div class="client">
+	<div class="client" class:darkroom={p.app === 'web' || p.app === 'photo'}>
 		{#if p.app === 'editor' || p.app === 'config'}
 			<div class="top"><span>☰</span>halley.rune<span>⋯</span></div>
 			<div class="source" class:large={p.app === 'config'}>
@@ -108,34 +110,49 @@
 <style>
 	.win {
 		position: absolute;
-		top: 0;
-		left: 0;
-		transform-origin: 0 0;
-		border-radius: calc(var(--round) + 0.078125cqw);
-		padding: 0.078125cqw;
-		background: var(--frame, var(--unfocused));
+		/* The scene supplies the final projected rectangle. Rasterize directly
+		   at that size, snapping all four edges to the same device grid. */
+		left: var(--x);
+		top: var(--y);
+		width: var(--w);
+		height: var(--h);
+		@supports (width: round(1px, 1px)) {
+			left: calc(round(var(--x), var(--pixel)) + var(--align-x, 0px));
+			top: calc(round(var(--y), var(--pixel)) + var(--align-y, 0px));
+			width: round(var(--w), var(--pixel));
+			height: round(var(--h), var(--pixel));
+		}
+		border-radius: var(--round);
+		--stroke: 1px;
 		box-shadow:
-			0 0.15cqw 0.35cqw var(--shadow),
-			0 1.4cqw 3.4cqw var(--shadow);
+			0 0.15cqw 0.35cqw var(--cast),
+			0 1.4cqw 3.4cqw var(--cast);
+		--cast: color-mix(in srgb, var(--shadow) calc(100% * var(--elevation)), transparent);
 		font-size: 1.6cqw;
 	}
 	.lift {
 		box-shadow:
-			0 0.4cqw var(--unfocused),
-			0 0.75cqw 1cqw var(--shadow),
-			0 3cqw 5cqw var(--shadow);
+			0 calc(0.4cqw * var(--elevation)) var(--cast),
+			0 0.75cqw 1cqw var(--cast),
+			0 3cqw 5cqw var(--cast);
 	}
-	.custom {
-		outline: 2px solid var(--frame);
+	.win.flush {
+		box-shadow: none;
 	}
+	.custom,
 	.focus {
-		background: var(--comet);
-		outline: 1px solid var(--comet);
+		--stroke: 2px;
 	}
+
+	.darkroom.client {
+		background: var(--photo);
+	}
+	/* The client owns the only rounded clip. All surfaces run underneath
+	   the border, including the picture and the title bar. */
 	.client {
 		width: 100%;
 		height: 100%;
-		border-radius: var(--round);
+		border-radius: inherit;
 		overflow: hidden;
 		position: relative;
 		background: var(--surface);
@@ -147,6 +164,8 @@
 		position: absolute;
 		inset: 0;
 		content: '';
+		box-sizing: border-box;
+		border: var(--stroke) solid var(--frame, var(--unfocused));
 		border-radius: inherit;
 		box-shadow: inset 0 1px var(--rim);
 	}
@@ -244,7 +263,7 @@
 	.article strong {
 		display: block;
 		font: 370 3em/1.2 var(--font-display);
-		letter-spacing: -0.025em;
+		letter-spacing: 0.012em;
 		margin-top: 0.2em;
 	}
 	.article p {
@@ -303,7 +322,7 @@
 		top: 103%;
 		width: 100%;
 		text-align: center;
-		font: 500 var(--caption)/1.5 var(--font-body);
+		font: 500 max(2.3cqw, 10px)/1.5 var(--font-body);
 		white-space: nowrap;
 	}
 </style>

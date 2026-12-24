@@ -42,6 +42,7 @@ export function tileScene(t: number): Scene {
 			box = mix(box, loose[i], exit);
 			return {
 				app,
+				elevation: 1 - steps[0] + exit,
 				scale,
 				typed:
 					i === 2 ? 'xdg-open moon.png'.slice(0, Math.max(0, Math.floor((t - 0.365) * 210))) : undefined,

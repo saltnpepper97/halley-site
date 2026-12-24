@@ -1,84 +1,45 @@
 <svelte:head>
-	<title>Backstory | Halley</title>
-	<meta
+	<title>Why Halley exists | Backstory</title><meta
 		name="description"
-		content="Why Halley exists: the thinking behind spatial fields, nodes, clusters, and living workspaces."
+		content="The idea behind Halley’s open Field and the freedom to put your windows where you want them."
 	/>
 </svelte:head>
-
-<div class="backstory-page">
-	<main class="backstory-shell">
-		<section class="story-hero">
-			<div class="story-copy">
-				<p class="eyebrow">Backstory</p>
-				<h1>Why Halley exists</h1>
-				<p class="lede">A different answer to the old desktop problem: keeping context alive.</p>
-			</div>
-		</section>
-
-		<article class="story-body">
-			<p>Halley began as a frustration with the traditional desktop.</p>
-
-			<p>
-				For decades, graphical interfaces have treated work like a pile of overlapping paper: windows
-				stacked, minimized, hidden, tiled, or pushed into virtual workspaces. These systems are familiar,
-				but they often make large, messy, real-world workflows harder to understand. The more things you
-				open, the easier it is to lose the shape of what you were doing.
-			</p>
-
-			<p>Halley tries a different approach.</p>
-
-			<p>
-				Instead of forcing every task into fixed workspaces or rigid layouts, Halley gives each monitor
-				an open field. Windows live as spatial objects inside that field. They can expand when active,
-				collapse into readable nodes when they move out of focus, and gather into clusters that behave
-				more like living workspaces than static desktops.
-			</p>
-
-			<blockquote>The idea is simple: your computer should help you keep context.</blockquote>
-
-			<p>
-				You should be able to move through your work the way you move through a place. A browser belongs
-				near the notes it supports. A terminal belongs near the editor it controls. A project should be
-				something you can find, recognize, enter, leave, and return to without rebuilding your mental map
-				every time.
-			</p>
-
-			<p>
-				Halley is built on Wayland and written in Rust, but its purpose is not just technical. It is
-				about exploring a better interaction model for personal computing: one where navigation, memory,
-				focus, and motion are treated as first-class parts of the desktop.
-			</p>
-
-			<p>It is not trying to recreate the past.</p>
-
-			<p class="final-line">It is trying to make the workspace feel alive again.</p>
-		</article>
-	</main>
-</div>
+<main class="wrap">
+	<h1>Why Halley exists</h1>
+	<!-- Owner's story goes here. -->
+	<p>
+		Halley began with a frustration familiar to anyone who has spent time arranging windows, switched
+		tasks and come back to find everything in the wrong place.
+	</p>
+	<blockquote>
+		<span>“</span>It’s just so calm, and you do what you want. Which is what I wanted in the first place with Halley.”
+	</blockquote>
+	<p>
+		A browser can stay beside the notes you’re taking. A terminal can sit just below your editor. In
+		Halley, each workspace remembers where you left those windows and which part of the Field you were
+		looking at.
+	</p>
+</main>
 
 <style>
 	main {
-		width: min(90%, 48rem);
-		margin: 10svh auto 20svh;
+		max-width: 940px;
+		padding-block: clamp(3rem, 11vh, 9rem);
 	}
-	.lede {
+	p {
+		max-width: 33em;
 		font-size: var(--lead);
+		line-height: 1.75;
 		margin-top: 1.5rem;
 	}
-	article {
-		margin-top: 3rem;
-		padding-top: 2rem;
-		border-top: 1px solid var(--border-1);
-		font-size: var(--lead);
-		line-height: 1.8;
-	}
-	article p {
-		margin-bottom: 1.4em;
-	}
 	blockquote {
-		font: 400 clamp(2rem, 4vw, 3rem)/1.2 var(--font-display);
-		margin: 2em 0;
-		letter-spacing: -0.035em;
+		max-width: 17em;
+		margin: clamp(3rem, 9vh, 7rem) 0 clamp(3rem, 9vh, 7rem) auto;
+		font: 380 clamp(2rem, 4.2vw, 4rem)/1.22 var(--font-display);
+
+		text-wrap: balance;
+	}
+	blockquote span {
+		color: var(--accent);
 	}
 </style>

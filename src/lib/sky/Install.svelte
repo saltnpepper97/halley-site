@@ -4,7 +4,7 @@
 </script>
 
 <section id="install" class="wrap">
-	<h2>Install Halley</h2>
+	<h2><a href="{base}/wiki/install/">Install Halley</a></h2>
 	<div>
 		<h3>Arch Linux</h3>
 		<p>Choose a package from the AUR.</p>
@@ -13,7 +13,7 @@
 		<h3>Nix</h3>
 		<p>With flakes enabled, try a nested session inside Wayland.</p>
 		<pre>nix run github:saltnpepper97/halley -- --winit</pre>
-		<a href="{repo}/blob/main/docs/nix.md">NixOS setup ↗</a>
+		<a href="{base}/wiki/nix/">NixOS setup →</a>
 		<h3>From source</h3>
 		<p>Check the <a href="{repo}#requirements">requirements</a>, then build with Rust and Cargo.</p>
 		<pre>git clone {repo}
@@ -33,6 +33,9 @@ cargo build --release --workspace
 </div>
 
 <style>
+	h2 a {
+		margin: 0;
+	}
 	.credit {
 		text-align: center;
 		color: var(--text-3);
@@ -62,7 +65,6 @@ cargo build --release --workspace
 	h2,
 	aside {
 		font: 400 var(--heading)/1.35 var(--font-display);
-		letter-spacing: -0.025em;
 	}
 	h3 {
 		font-size: 2rem;

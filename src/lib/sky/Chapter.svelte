@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { devicePixelRatio } from 'svelte/reactivity/window';
+	import { base } from '$app/paths';
 	import { CursorIcon, MagnifyingGlassIcon } from 'phosphor-svelte';
 	import Window from './Window.svelte';
 	import { progress } from './progress.svelte';
@@ -31,12 +33,17 @@
 	class="chapter"
 	bind:this={root}
 	{id}
+	style:--pixel={1 / (devicePixelRatio.current ?? 1) + 'px'}
 	style:--played={32 + time() * 21 + '%'}
 	style:--travel={length + 'svh'}
 >
 	<div class="page wrap">
 		<div class="copy">
-			<h2>{title}</h2>
+			<h2>
+				<a href={base + '/wiki/' + (id === 'config' ? 'configuration' : id) + '/'}>
+					{title}<span aria-hidden="true"> ↗</span>
+				</a>
+			</h2>
 			<p>{copy}</p>
 			{#if stillKeys[id]}<div class="keys resting">
 					{#each stillKeys[id].split(' ') as key}<kbd>{key}</kbd>{/each}
@@ -49,42 +56,56 @@
 				{#each scene.keys.split(' ') as key}<kbd>{key}</kbd>{/each}
 			</div>
 		</div>
-		{#if id === 'workspaces'}<div class="second stage edge" aria-hidden="true">
-				<Window pane={{ app: 'photo', box: { x: 260, y: 140, w: 1390, h: 1160 } }} /><Window
-					pane={{ app: 'music', box: { x: 1290, y: 750, w: 1120, h: 550 } }}
-				/>
-			</div>{/if}
-		<div
-			class="stage"
-			class:edge={['tiling', 'pins', 'workspaces', 'carry', 'browse', 'config'].includes(id)}
-			aria-hidden="true"
-		>
-			{#if scene.drawer}<div class="drawer" style:opacity={scene.drawer}></div>{/if}
-			{#if scene.pointer}<div
-					class="pointer"
-					style:transform="translate({scene.pointer * 8}cqw,-{scene.pointer * 4}cqw)"
-				>
-					<CursorIcon weight="fill" size="4cqw" />
-				</div>{/if}
-			{#if scene.dim}
-				<div class="dim" style:opacity={scene.dim}></div>
-				<div
-					class="search"
-					style:opacity={scene.dim}
-					style:transform="translateX(-50%) scale({scene.query ? 1.06 : 1})"
-				>
-					<MagnifyingGlassIcon />{scene.query || 'Search'}<span>{scene.count}</span>
+		{#if id === 'workspaces'}<div class="second stage" aria-hidden="true">
+				<div class="plane edge">
+					<Window pane={{ app: 'photo', box: { x: 260, y: 140, w: 1390, h: 1160 } }} /><Window
+						pane={{ app: 'music', box: { x: 1290, y: 750, w: 1120, h: 550 } }}
+					/>
 				</div>
-				<div class="hint" style:opacity={scene.dim}>Enter　Bring here　　 Esc　Close</div>
-			{/if}
-			{#each scene.panes as pane (pane.app)}
-				<Window {pane} dim={pane.app === 'editor' ? scene.dim : undefined} />
-			{/each}
+			</div>{/if}
+		<div class="stage" aria-hidden="true">
+			<div
+				class="plane"
+				class:edge={['tiling', 'pins', 'workspaces', 'carry', 'browse', 'config'].includes(id)}
+				aria-hidden="true"
+			>
+				{#if scene.drawer}<div class="drawer" style:opacity={scene.drawer}></div>{/if}
+				{#if scene.pointer}<div
+						class="pointer"
+						style:transform="translate({scene.pointer * 8}cqw,-{scene.pointer * 4}cqw)"
+					>
+						<CursorIcon weight="fill" size="4cqw" />
+					</div>{/if}
+				{#if scene.dim}
+					<div class="dim" style:opacity={scene.dim}></div>
+					<div
+						class="search"
+						style:opacity={scene.dim}
+						style:transform="translateX(-50%) scale({scene.query ? 1.06 : 1})"
+					>
+						<MagnifyingGlassIcon />{scene.query || 'Search'}<span>{scene.count}</span>
+					</div>
+					<div class="hint" style:opacity={scene.dim}>Enter　Bring here　　 Esc　Close</div>
+				{/if}
+				{#each scene.panes as pane (pane.app)}
+					<Window {pane} dim={pane.app === 'editor' ? scene.dim : undefined} />
+				{/each}
+			</div>
 		</div>
 	</div>
 </section>
 
 <style>
+	h2 a {
+		position: relative;
+	}
+	h2 a span {
+		position: absolute;
+		font: var(--small) var(--font-body);
+		color: var(--accent);
+		margin-left: 0.22em;
+		top: 0.35em;
+	}
 	.page {
 		width: min(90%, 1960px);
 		display: flex;
@@ -135,9 +156,7 @@
 		padding: 0;
 		color: var(--text-2);
 	}
-	#browse .stage :global(.focus) {
-		outline-width: 2px;
-	}
+
 	@media (max-width: 560px) {
 		#browse .hint {
 			bottom: 3%;
@@ -151,6 +170,10 @@
 		width: 65%;
 		aspect-ratio: 16/9;
 		position: relative;
+	}
+	.plane {
+		position: absolute;
+		inset: 0;
 		container-type: inline-size;
 		isolation: isolate;
 		overflow: clip;
@@ -249,12 +272,11 @@
 		white-space: nowrap;
 	}
 
-	#field .stage {
+	#field .stage :global(.source) {
+		font-size: min(3.65cqw, 4.4cqh);
+	}
+	#field .plane {
 		overflow: visible;
-		mask-image:
-			linear-gradient(to right, transparent, var(--ink) 9% 91%, transparent),
-			linear-gradient(to bottom, transparent, var(--ink) 8% 92%, transparent);
-		mask-composite: intersect;
 	}
 	@media (prefers-reduced-motion: no-preference) and (min-height: 530px) {
 		:global(html[data-theme]) section:after {
@@ -278,7 +300,7 @@
 	#config .copy {
 		width: 28%;
 	}
-	#decay .stage {
+	#decay .plane {
 		overflow: visible;
 	}
 	#workspaces .page,
@@ -334,7 +356,7 @@
 	}
 	h2 {
 		font-size: min(5.5vw, 6rem);
-		letter-spacing: -0.022em;
+
 		line-height: 1.16;
 	}
 	@media (max-width: 1050px), (max-aspect-ratio: 6/5) {
@@ -373,6 +395,69 @@
 		}
 		.page {
 			padding-block: 4svh;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) and (min-height: 530px) {
+		.chapter:global(.animated) .page {
+			translate: 0
+				round(clamp(0px, calc(var(--nav-space) - var(--offset) - 3svh), var(--nav-space)), var(--pixel));
+			transition: translate 0.24s ease;
+		}
+		.chapter:global(.animated) .plane {
+			inset: calc(var(--distance, 0) * var(--depth, 0.1) * 50%);
+		}
+		.chapter:global(.animated) .stage {
+			transform: translate(
+				calc(var(--distance) * var(--cross, 0vw)),
+				calc(var(--pass) * var(--rise, 5svh))
+			);
+		}
+		.chapter:global(.animated) .copy {
+			transform: translateY(calc(var(--pass) * -4svh));
+		}
+		#field {
+			--depth: 0.22;
+			--rise: 9svh;
+		}
+		#workspaces {
+			--rise: -2.5svh;
+			--cross: -8vw;
+			--depth: 0.065;
+		}
+		#workspaces .second {
+			--cross: 8vw;
+		}
+		#tiling {
+			--rise: 10svh;
+			--depth: 0.16;
+		}
+		#carry {
+			--cross: -12vw;
+			--rise: 1svh;
+		}
+		#browse {
+			--depth: 0.3;
+			--rise: 2svh;
+		}
+		#pins {
+			--cross: 7vw;
+			--depth: 0;
+		}
+		#decay {
+			--depth: 0.17;
+			--rise: 6svh;
+		}
+		#config {
+			--cross: -4vw;
+			--rise: 8svh;
+		}
+	}
+	/* In a column the keys and the screen share the vertical axis.
+	   Keep their separation even when the wheel reverses at speed. */
+	@media (max-width: 1050px), (max-aspect-ratio: 6/5) {
+		.chapter .stage {
+			--rise: -2.5svh;
 		}
 	}
 </style>

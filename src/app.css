@@ -94,7 +94,7 @@ h4 {
 	font-family: var(--font-display);
 	font-weight: 420;
 	line-height: 1.16;
-	letter-spacing: -0.024em;
+	letter-spacing: 0.03em;
 	text-wrap: balance;
 }
 h1 {
@@ -207,5 +207,18 @@ html:not([data-theme])
 		max-height: 40vh;
 		padding: 1rem;
 		width: 100%;
+	}
+}
+html {
+	scroll-padding-top: calc(var(--header-height) + 0.75rem);
+}
+body {
+	--nav-space: var(--header-height);
+}
+@media (prefers-reduced-motion: no-preference) {
+	body:has(header.hidden:not(:focus-within)):not(
+			:has(.find:focus-within, .manual aside.open, .versions[open])
+		) {
+		--nav-space: 0px;
 	}
 }

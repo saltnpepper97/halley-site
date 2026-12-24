@@ -31,6 +31,7 @@ export type Pane = {
 	radius?: number;
 	gap?: number;
 	tone?: string;
+	elevation?: number;
 };
 export type Scene = {
 	panes: Pane[];

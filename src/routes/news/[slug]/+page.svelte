@@ -31,7 +31,7 @@
   .news-shell {
     display: grid;
     gap: 1rem;
-    width: min(100% - 2rem, var(--page-max-width));
+    width:min(90%,44rem);
     margin-inline: auto;
     padding: 1.25rem 0 6rem;
   }

@@ -1,438 +1,97 @@
 <script lang="ts">
-  import InstallCard from "$lib/components/news/InstallCard.svelte";
-  import { formatNewsDate, newsKindLabel, type NewsPost } from "$lib/news/releases";
-
-  let { post }: { post: NewsPost } = $props();
-
-  const isPreview = $derived(post.kind === "preview");
-  const kindLabel = $derived(newsKindLabel(post));
-  const formattedDate = $derived(formatNewsDate(post.date));
+	import { base } from '$app/paths';
+	import { formatNewsDate, type NewsPost } from '$lib/news/releases';
+	let { post }: { post: NewsPost } = $props();
 </script>
 
-<article class="release-article">
-  <section class="release-hero surface">
-    <div class="hero-copy">
-      <p class="eyebrow">{post.eyebrow}</p>
-      <h1>{post.title}</h1>
-      <p class="summary">{post.summary}</p>
-    </div>
-
-    <aside class="release-plate plate-{kindLabel.toLowerCase()}" aria-label="Release details">
-      <div class="plate-head">
-        <span class="plate-label">{isPreview ? "Status" : "Version"}</span>
-        <span class="plate-kind">{kindLabel}</span>
-      </div>
-      <p class="plate-version">{isPreview ? "Upcoming" : post.version}</p>
-      <p class="plate-date">
-        <span class="plate-label">Published</span>
-        <time datetime={post.date}>{formattedDate}</time>
-      </p>
-    </aside>
-  </section>
-
-  <section class="release-body surface">
-    <div class="intro-copy">
-      {#each post.intro as paragraph}
-        <p>{paragraph}</p>
-      {/each}
-      {#if post.releaseUrl}
-        <p><a href={post.releaseUrl}>Read the full release notes on GitHub →</a></p>
-      {/if}
-    </div>
-
-    {#if post.featureSections}
-      {#each post.featureSections as featureSection, index}
-        <section class="news-section" aria-labelledby={`feature-section-${index}`}>
-          <div class="section-heading">
-            <p class="eyebrow">{featureSection.eyebrow}</p>
-            <h2 id={`feature-section-${index}`}>{featureSection.title}</h2>
-            {#if featureSection.intro}
-              <p class="section-intro">{featureSection.intro}</p>
-            {/if}
-          </div>
-
-          <div class="feature-grid">
-            {#each featureSection.features as feature}
-              <div class="feature-card">
-                <h3>{feature.title}</h3>
-                <p>{feature.description}</p>
-                {#if feature.credit}
-                  <p>Contributed by <a href={feature.credit.url}>@{feature.credit.name}</a> · <a href={feature.credit.pullRequest}>Pull request</a></p>
-                {/if}
-              </div>
-            {/each}
-          </div>
-        </section>
-      {/each}
-    {:else if post.features}
-      <section class="news-section" aria-labelledby="included-heading">
-        <div class="section-heading">
-          <p class="eyebrow">{isPreview ? "Preview" : "Included"}</p>
-          <h2 id="included-heading">{isPreview ? "On The Horizon" : "In This Release"}</h2>
-        </div>
-
-        <div class="feature-grid">
-          {#each post.features as feature}
-            <div class="feature-card">
-              <h3>{feature.title}</h3>
-              <p>{feature.description}</p>
-            </div>
-          {/each}
-        </div>
-      </section>
-    {/if}
-
-    {#if post.install}
-      <section class="news-section install-section" aria-labelledby="install-heading">
-        <div class="section-heading">
-          <p class="eyebrow">Installation</p>
-          <h2 id="install-heading">Get {post.version}</h2>
-        </div>
-
-        <div class="install-grid">
-          {#if post.install.cargo}
-            <InstallCard title="Cargo" label="Cargo install" code={post.install.cargo} wide />
-          {/if}
-          {#if post.install.aur?.length}
-            <InstallCard title="AUR" label="AUR" commands={post.install.aur} />
-          {/if}
-          {#if post.install.aurDev?.length}
-            <InstallCard title="Development Version" label="dev package" commands={post.install.aurDev} />
-          {/if}
-          <InstallCard title="From Source" label="source build" code={post.install.source} wide />
-        </div>
-      </section>
-    {/if}
-
-    {#if post.notes.length}
-    <section class="news-section notes-section" aria-labelledby="notes-heading">
-      <div>
-        <p class="eyebrow">Notes</p>
-        <h2 id="notes-heading">{isPreview ? "What To Expect" : "Still Growing"}</h2>
-      </div>
-
-      <ul>
-        {#each post.notes as note}
-          <li>{note}</li>
-        {/each}
-      </ul>
-    </section>
-
-    {/if}
-
-    {#if post.thanks.length || post.closing}
-      <section class="thanks-panel" aria-labelledby="thanks-heading">
-        <div>
-          <p class="eyebrow">Thanks</p>
-          <h2 id="thanks-heading">Thank you</h2>
-        </div>
-
-        {#each post.thanks as paragraph}
-          <p>{paragraph}</p>
-        {/each}
-
-        {#if post.closing}
-          <strong>{post.closing}</strong>
-        {/if}
-      </section>
-    {/if}
-  </section>
+<article>
+	<time datetime={post.date || undefined}>
+		{formatNewsDate(post.date)}{post.kind === 'preview' ? ' · Preview' : ''}
+	</time>
+	<h1>{post.title}</h1>
+	<p class="intro">{post.summary}</p>
+	{#each post.intro as line}<p>{line}</p>{/each}
+	{#if post.slug === 'v0-10-0'}
+		<p>
+			If you’re upgrading, keep your config. Halley leaves your keys alone, so you’ll need to <a
+				href="{base}/wiki/upgrade/"
+			>
+				add the new bindings
+			</a>
+			before those shortcuts work. Run <code>halleyctl config verify</code> to find settings you can remove.
+		</p>
+	{/if}
+	{#each post.featureSections ?? [{ title: '', features: post.features ?? [], intro: '' }] as group}
+		{#if group.title}<h2>{group.title}</h2>{/if}
+		{#if group.intro}<p>{group.intro}</p>{/if}
+		{#each group.features as f}
+			<p><strong>{f.title}.</strong> {f.description}</p>
+			{#if f.credit}<p>
+					Contributed by <a href={f.credit.url}>@{f.credit.name}</a> ·
+					<a href={f.credit.pullRequest}>Pull request</a>
+				</p>{/if}
+		{/each}{/each}
+	{#each post.notes as note}<p>{note}</p>{/each}
+	{#if post.install}
+		<details>
+			<summary>Installation instructions for {post.version}</summary>
+			<pre>{[
+					post.install.cargo,
+					...(post.install.aur ?? []),
+					...(post.install.aurDev ?? []),
+					post.install.source,
+				]
+					.filter(Boolean)
+					.join('\n\n')}</pre>
+		</details>
+	{/if}
+	{#each post.thanks as line}<p>{line}</p>{/each}
+	{#if post.releaseUrl}<p>
+			<a href={post.releaseUrl}>{post.slug === 'v0-10-0' ? 'Full changelog' : 'Release on GitHub'} ↗</a>
+		</p>{/if}
 </article>
 
 <style>
-  .release-article {
-    display: grid;
-    gap: clamp(1rem, 3vw, 1.5rem);
-  }
-
-  .release-hero {
-    position: relative;
-    overflow: hidden;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(15rem, 17rem);
-    align-items: start;
-    gap: clamp(2rem, 6vw, 4rem);
-    padding: clamp(1.5rem, 5vw, 4rem);
-    background:
-      var(--surface);
-  }
-
-  .hero-copy {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    gap: 1rem;
-  }
-
-  h1 {
-    max-width: 14ch;
-    text-wrap: balance;
-  }
-
-  .summary {
-    max-width: 40rem;
-    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
-    line-height: 1.6;
-  }
-
-  /*
-    Release details. Version is the headline; the kind tag is the only
-    coloured element, keyed off --plate-rgb.
-  */
-  .release-plate {
-
-    position: relative;
-    z-index: 1;
-    align-self: start;
-    display: grid;
-    gap: 0.35rem;
-    width: 100%;
-    padding: 1.1rem 1.2rem 0;
-    background: var(--raised);
-    border: 1px solid var(--border-1);
-    border-radius: var(--radius-lg);
-  }
-
-  .plate-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  .plate-label {
-    color: var(--text-3);
-    font-size: 0.8rem;
-  }
-
-  .plate-version {
-    color: var(--text-1);
-    font-family: var(--font-body);
-    font-size: clamp(1.9rem, 3vw, 2.4rem);
-    font-weight: 650;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-  }
-
-  .plate-preview .plate-version {
-    font-size: 1.6rem;
-  }
-
-  .plate-date {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin: 0.65rem -1.2rem 0;
-    padding: 0.75rem 1.2rem;
-    color: var(--text-1);
-    font-size: 0.88rem;
-    border-top: 1px solid var(--border-1);
-  }
-
-  .plate-kind {
-    display: inline-block;
-    padding: 0.15rem 0.55rem;
-    color: var(--text-2);
-    background: var(--raised);
-    border: 1px solid var(--border-1);
-    border-radius: var(--radius-sm);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-  }
-
-  /* Nothing has shipped yet, so the tag stays provisional. */
-  .plate-preview .plate-kind {
-    color: var(--text-2);
-    background: transparent;
-    border: 1px dashed var(--border-1);
-  }
-
-  .release-body {
-    display: grid;
-    gap: clamp(1.5rem, 4vw, 2.5rem);
-    padding: clamp(1.4rem, 4vw, 2.4rem);
-    background: var(--surface);
-  }
-
-  .intro-copy {
-    display: grid;
-    gap: 1rem;
-    max-width: 62rem;
-  }
-
-  .intro-copy p,
-  .thanks-panel p,
-  li {
-    font-size: clamp(1.02rem, 1.6vw, 1.16rem);
-    line-height: 1.7;
-  }
-
-  .news-section {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .section-heading {
-    display: grid;
-    gap: 0.35rem;
-  }
-
-  .section-intro {
-    max-width: 56rem;
-    color: var(--text-2);
-    font-size: 1.02rem;
-    line-height: 1.65;
-  }
-
-  h2 {
-    font-size: clamp(1.8rem, 4vw, 3rem);
-    letter-spacing: -0.03em;
-  }
-
-  h3 {
-    font-size: 1.05rem;
-    letter-spacing: -0.025em;
-  }
-
-  .feature-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    gap: 0.85rem;
-  }
-
-  .feature-card,
-  .thanks-panel {
-    background: var(--surface);
-    border: 1px solid var(--border-1);
-    border-radius: var(--radius-lg);
-  }
-
-  .feature-card {
-    display: grid;
-    gap: 0.45rem;
-    align-content: start;
-    padding: 1rem;
-    transition:
-      border-color 160ms ease,
-      transform 160ms ease,
-      box-shadow 160ms ease;
-  }
-
-  .feature-card:hover {
-    border-color: var(--border-1);
-    box-shadow: var(--shadow-1);
-  }
-
-  .feature-card h3 {
-    color: var(--accent);
-  }
-
-  .install-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.85rem;
-  }
-
-  .notes-section ul {
-    display: grid;
-    gap: 0.65rem;
-    margin: 0;
-    padding-left: 1.2rem;
-    color: var(--text-2);
-  }
-
-  li::marker {
-    color: var(--accent);
-  }
-
-  .thanks-panel {
-    display: grid;
-    gap: 0.85rem;
-    padding: clamp(1rem, 3vw, 1.5rem);
-    background:
-      var(--surface);
-  }
-
-  .thanks-panel strong {
-    color: var(--text-1);
-    font-family: var(--font-body);
-    font-size: clamp(1.35rem, 3vw, 2.1rem);
-    letter-spacing: -0.04em;
-  }
-
-  @media (max-width: 800px) {
-    .release-hero {
-      grid-template-columns: 1fr;
-      min-height: auto;
-    }
-
-    /* Compact strip above the title: version, kind, date on one line. */
-    .release-plate {
-      order: -1;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem 0.75rem;
-      padding: 0.6rem 0.9rem;
-      border-radius: var(--radius-md);
-    }
-
-    .plate-head {
-      order: 2;
-    }
-
-    .plate-label {
-      display: none;
-    }
-
-    .plate-version {
-      order: 1;
-      font-size: 1.15rem;
-    }
-
-    .plate-preview .plate-version {
-      font-size: 1.05rem;
-    }
-
-    .plate-date {
-      order: 3;
-      margin: 0 0 0 auto;
-      padding: 0;
-      color: var(--text-2);
-      border: 0;
-    }
-
-    .install-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 520px) {
-    .release-hero,
-    .release-body {
-      padding: 1rem;
-      border-radius: var(--radius-md);
-    }
-
-    h1 {
-      font-size: clamp(2.1rem, 10vw, 2.8rem);
-    }
-
-    .summary {
-      font-size: 1rem;
-    }
-
-    .feature-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .feature-card,
-    .thanks-panel {
-      padding: 0.9rem;
-      border-radius: var(--radius-md);
-    }
-
-  }
+	article {
+		max-width: 44rem;
+		margin: 2.5rem auto 6rem;
+		line-height: 1.75;
+		font-size: 1.08rem;
+		overflow-wrap: anywhere;
+	}
+	time {
+		color: var(--text-3);
+		font-size: var(--small);
+	}
+	h1 {
+		font-size: clamp(2.65rem, 5.5vw, 5rem);
+		margin: 1rem 0 1.75rem;
+	}
+	h2 {
+		font-size: 2rem;
+		margin: 2.4rem 0 1.25rem;
+	}
+	.intro {
+		font-size: var(--lead);
+		color: var(--text-1);
+	}
+	p,
+	details {
+		margin: 1.3rem 0;
+	}
+	strong {
+		font-weight: 550;
+		color: var(--text-1);
+	}
+	a,
+	summary {
+		color: var(--accent);
+		cursor: pointer;
+	}
+	pre {
+		overflow: auto;
+		font-size: 0.85rem;
+		padding: 1rem;
+		background: var(--surface);
+	}
 </style>

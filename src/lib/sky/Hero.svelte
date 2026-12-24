@@ -6,7 +6,7 @@
 <section class="hero">
 	<div class="comet" aria-hidden="true"></div>
 	<div class="wrap">
-		<h1><span><Name /></span></h1>
+		<h1 aria-label="Halley"><span aria-hidden="true"><Name /></span></h1>
 		<p>A quiet desktop that leaves room for you.</p>
 		<small>A Wayland compositor for Linux, written in Rust.</small>
 		<a href="#install">Install Halley <ArrowDownIcon weight="bold" size={18} /></a>
@@ -38,11 +38,11 @@
 		position: relative;
 		padding-left: 4%;
 	}
-	h1 span {
+	h1 > span {
 		font-size: min(1em, 16.5vw, 19rem, 325px);
 	}
 	@media (max-aspect-ratio: 1/1) {
-		h1 span {
+		h1 > span {
 			font-size: min(1em, 29vw);
 		}
 	}
@@ -57,7 +57,7 @@
 	h1 {
 		font-size: min(15.2vw, 18rem);
 		font-weight: 370;
-		letter-spacing: -0.047em;
+		letter-spacing: 0.012em;
 		line-height: 1.14;
 		margin-left: -0.043em;
 	}
@@ -83,6 +83,9 @@
 		font-size: 0.95rem;
 		font-weight: 560;
 		background: var(--comet);
+		box-shadow:
+			0 0 0 8px var(--bg-1),
+			0 0 20px 12px var(--bg-1);
 		color: var(--on-accent);
 		border-radius: var(--radius-md);
 	}

@@ -78,3 +78,9 @@
 	/>
 	<Install />
 </main>
+
+<style>
+	main {
+		overflow-x: clip;
+	}
+</style>

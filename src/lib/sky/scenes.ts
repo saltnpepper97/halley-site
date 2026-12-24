@@ -18,8 +18,8 @@ export function field(t: number): Scene {
 		['photo', rect(-130, -95, 870, 800)],
 		['web', rect(540, 115, 1230, 870)],
 		['music', rect(2010, -60, 940, 445)],
-		['editor', rect(1570, 435, 1160, 1160)],
-		['term', rect(185, 880, 1150, 680)],
+		['editor', rect(1570, 432, 1160, 1000)],
+		['term', rect(185, 832, 1150, 600)],
 	];
 	return {
 		keys: t < 0.42 ? 'Drag' : 'Mod −',
