@@ -10,7 +10,7 @@
 		title,
 		description,
 		topic = '',
-		version = '0.10.0',
+		version = wikiVersions[0].value,
 		headings = [],
 		children,
 	}: {

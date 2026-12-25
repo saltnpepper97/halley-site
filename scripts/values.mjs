@@ -108,11 +108,20 @@ export function details(path) {
 }
 export function documented(doc) {
 	const rows = new Map();
-	for (const key of ['tiling', 'carry', 'browse', 'decay', 'effects']) {
-		const table = doc(key).split('| Setting |')[1].split('\n\n')[0];
+	for (const key of ['tiling', 'carry', 'browse', 'decay', 'effects', 'attention']) {
+		const source = key === 'attention' ? doc('workspaces').split('## When an app wants attention')[1] : doc(key);
+		const table = source.split('| Setting |')[1].split('\n\n')[0];
 		for (const line of table.split('\n').slice(2)) {
 			const [, name, kind, def, meaning] = line.split('|').map((c) => c.trim());
 			if (!name || !kind) continue;
+			// Workspaces groups the three motion settings in one row.
+			if (key === 'attention' && name.includes(',')) {
+				const defaults = def.split(', ');
+				name.split(', ').forEach((setting, i) => {
+					rows.set('attention.' + setting.replaceAll('`', ''), { kind, def: defaults[i], meaning });
+				});
+				continue;
+			}
 			rows.set((key === 'effects' ? 'effects.blur' : key) + '.' + name.replaceAll('`', ''), {
 				kind,
 				def: meaning ? def : null,

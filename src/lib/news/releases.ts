@@ -38,6 +38,21 @@ export type NewsPost = {
 const redesignDate = '2026-12-24';
 export const newsPosts: NewsPost[] = [
 	{
+		slug: 'v0-10-1',
+		version: 'v0.10.1',
+		date: '2026-12-25',
+		title: 'Halley 0.10.1, when an app wants attention',
+		summary:
+			'If a chat app on another workspace asks for your attention, a small icon appears in the corner of your screen. You stay where you are.',
+		intro: [
+			'Rest the mouse on the icon to see the window’s title. Click to go there, or right-click to dismiss it until the app asks again.',
+			'Icons are on by default. To turn them off, put “enabled false” in the attention block of your config.',
+			'The portal doesn’t need an update.',
+		],
+		notes: [],
+		thanks: [],
+	},
+	{
 		slug: 'v0-10-0',
 		version: 'v0.10.0',
 		date: redesignDate,

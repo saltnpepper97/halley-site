@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { defaultWikiVersion } from '$lib/wiki/versions';
 	import Guide from '$lib/wiki/Guide.svelte';
 	let { data } = $props();
 	let headings = $derived([
@@ -15,7 +16,7 @@
 >
 	<p>
 		This archive contains the config and IPC references for {data.version}. Other guides are unavailable
-		for this version. Choose 0.10.0 to read the current wiki.
+		for this version. Choose {defaultWikiVersion.label} to read the current wiki.
 	</p>
 	{#each data.config as p}
 		<h2 id={p.slug}><a href={'#' + p.slug}>{p.navLabel}</a></h2>

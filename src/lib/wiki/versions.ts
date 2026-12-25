@@ -5,7 +5,7 @@ export type WikiVersion = {
 };
 
 export const wikiVersions: WikiVersion[] = [
-	{ label: '0.10.0', value: '0.10.0', status: 'current' },
+	{ label: '0.10.1', value: '0.10.1', status: 'current' },
 	{ label: '0.9.2', value: '0.9.2', status: 'archived' },
 	{ label: '0.9.1', value: '0.9.1', status: 'archived' },
 	{ label: '0.9.0', value: '0.9.0', status: 'archived' },

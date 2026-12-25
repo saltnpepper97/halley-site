@@ -16,7 +16,7 @@
 			<time datetime={post.date || undefined}>{formatNewsDate(post.date)}</time>
 			<div>
 				<h2>{post.title}</h2>
-				{#if i === 0}<p>{post.summary}</p>{/if}
+				{#if i === 0 || post.slug === 'v0-10-0'}<p>{post.summary}</p>{/if}
 			</div>
 			<span>↗</span>
 		</a>
