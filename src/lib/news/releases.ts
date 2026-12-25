@@ -38,6 +38,22 @@ export type NewsPost = {
 const redesignDate = '2026-12-24';
 export const newsPosts: NewsPost[] = [
 	{
+		slug: 'v0-10-2',
+		version: 'v0.10.2',
+		date: '2026-12-25',
+		title: 'Halley 0.10.2, plugging monitors in and out',
+		summary:
+			'You can plug monitors in and out while Halley runs. Unplug one and its windows move to another. They come back when you reconnect it, unless you’ve moved them. With the last monitor gone, everything waits.',
+		intro: [
+			'Six tiles now fit on a 1920 × 1080 screen. Scripts can use halleyctl to tile, browse and carry windows, change focus, resize windows, manage pins and zoom.',
+			'You can approve clipboard and screen capture tools in the env: section of your config. After Halley reloads the file, restart the tool.',
+			'Screenshots work again with current versions of grim. Changes to monitor positions in the config take effect immediately.',
+			'Look for the low line on the titlebar to pick up a window.',
+		],
+		notes: [],
+		thanks: [],
+	},
+	{
 		slug: 'v0-10-1',
 		version: 'v0.10.1',
 		date: '2026-12-25',

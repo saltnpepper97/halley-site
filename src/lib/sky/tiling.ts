@@ -81,7 +81,7 @@ export function withTile(
 	id: number,
 	used: number | null,
 	r: Room,
-	limits = [6, 480, 300],
+	limits = [6, 440, 300],
 ): Layout | undefined {
 	const [most, w, h] = limits;
 	if (l.order.length >= most || l.order.includes(id)) return;

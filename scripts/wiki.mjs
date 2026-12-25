@@ -69,6 +69,7 @@ function part(a, b) {
 const code = (s) => '\n\n```rune\n' + s.trimEnd() + '\n```\n';
 const starter = get('examples/halley.rune');
 const keys = part('Essential Keybinds', 'Configuration').split('\n');
+const permissions = doc('security').split('## Sensitive Wayland protocols')[1].split('## IPC resource limits')[0];
 const custom = {
 	'zoom-fit': doc('zoom-fit')
 		.split('`apogee-open`')[0]
@@ -108,13 +109,24 @@ const custom = {
 		source
 			.slice(source.indexOf('# The default location'), source.indexOf('# Optional environment'))
 			.replace(/^# ?/gm, '') +
-		'\n[Config reference](config.md) · [Autostart](autostart.md) · [Display scale](display-scale.md) · [Output power](output-power.md)\n\n## Starter file\n' +
+		'\n[Config reference](config.md) · [Autostart](autostart.md) · [Display scale](display-scale.md) · [Output power](output-power.md)\n\n## Permissions for tools\n' +
+		permissions +
+		'\n## Starter file\n' +
 		code(starter),
+	'output-power':
+		doc('output-power').replace(
+			'Before starting the native session, approve',
+			'You can [approve tools in `env:`](configuration.md#permissions-for-tools) and restart the tool after a reload. Alternatively, before starting the native session, approve',
+		),
 	config:
 		'Look up a setting by its full path. VARIABLE stands for an environment variable, DEVICE for a quoted input device name and NAME for a custom curve. Only copy the key inside its enclosing blocks. Commented overrides are examples. See the [annotated file](../examples/halley.reference.rune) and [binding syntax](keybinds.md).\n\n' +
 		tables(rows, doc),
 	decorations:
-		doc('decorations') +
+		// The decorations guide still describes the old icon. See carry.md.
+		doc('decorations').replace(
+			/The arrow\s+button picks the window up[\s\S]*?drawer is on; /,
+			'The button with a low line picks the window up to [carry](carry.md) it. ',
+		) +
 		'\n\n## Related settings\n\n[Fonts](fonts.md) · [Blur and shadows](effects.md) · [Overlays](overlays.md)',
 	scripting:
 		doc('scripting') +

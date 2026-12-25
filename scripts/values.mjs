@@ -1,7 +1,7 @@
 // Concise labels for grouped examples whose comment covers multiple keys.
 export const help = {
 	borders: 'Override the global border policy for the zoom indicator.',
-	VARIABLE: 'Set a variable for newly launched applications.',
+	VARIABLE: 'Set a variable for newly launched applications. See [permissions for tools](configuration.md#permissions-for-tools) for `HALLEY_ALLOW_` variables.',
 	once: 'Run this shell command when a native session starts. Repeat for more commands.',
 	'on-reload': 'Run this command after each valid reload.',
 	NAME: 'Name a cubic Bézier curve with four control coordinates.',

@@ -37,6 +37,16 @@ test('longer side, age tie, focus and fallback', () => {
 		[1140, 1140, 1140],
 	);
 });
+test('six tiles fit at 1080p with the default gaps and minimums', () => {
+	const space = { area: rect(20, 20, 1880, 1040), gap: 20 };
+	let layout = { order: [] };
+	for (let id = 1; id <= 6; id++) {
+		layout = withTile(layout, id, null, space);
+		assert.ok(layout);
+	}
+	assert.equal(frames(layout, space).size, 6);
+	assert.equal(withTile(layout, 7, null, space), undefined);
+});
 test('spatial fill and minimums', () => {
 	assert.deepEqual(
 		show(
