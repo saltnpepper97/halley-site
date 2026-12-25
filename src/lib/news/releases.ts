@@ -35,8 +35,7 @@ export type NewsPost = {
 	thanks: string[];
 };
 
-// Fill in YYYY-MM-DD here when 0.10.0 ships.
-const redesignDate = '';
+const redesignDate = '2026-12-24';
 export const newsPosts: NewsPost[] = [
 	{
 		slug: 'v0-10-0',
